@@ -19,25 +19,21 @@ export default function OverviewSection() {
           </p>
           <p className="mt-4 text-neutral-600 text-sm sm:text-base md:text-lg leading-relaxed">
             With our custom AI chatbot development, you do not need a tech team to get started. We organize your business documents, connect the chatbot to your website, WhatsApp, and CRM, and add strict privacy controls so customer data stays yours. Backed by our{" "}
-            <Link
-              href="/solutions"
-              className="text-[#FF532B] hover:text-[#FF7230] font-semibold underline underline-offset-4 transition-colors"
+            <span
             >
               AI Solutions
-            </Link>{" "}
+            </span>{" "}
             and real automation systems built by our team on{" "}
-            <Link
-              href="/about"
-              className="text-[#FF532B] hover:text-[#FF7230] font-semibold underline underline-offset-4 transition-colors"
+            <span
             >
               About Webnox Digital
-            </Link>
+            </span>
             , including Bull Machine (70% less manual purchasing work) and SEO Copilot (up to 200x faster multi-step workflows), our conversational AI development services help you reply faster, save staff time, and earn customer trust.
           </p>
         </div>
 
         {/* Highlight Metrics Strip */}
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
+        {/* <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
           <div className="rounded-2xl bg-white border border-neutral-200/80 p-6 shadow-sm">
             <p className="text-2xl sm:text-3xl font-bold text-[#FF532B]">70%</p>
             <p className="mt-1 text-sm font-semibold text-[#12141a]">
@@ -65,7 +61,7 @@ export default function OverviewSection() {
               Zero vendor lock-in with private cloud deployment under your control.
             </p>
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );
