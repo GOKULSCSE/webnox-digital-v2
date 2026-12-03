@@ -23,7 +23,7 @@ const WHY_CHOOSE_ITEMS: CapabilityItem[] = [
     icon: <Code className="w-4 h-4" />,
     heading: "15+ Years of Software Engineering",
     description:
-      "Webnox brings 15+ years of software development experience across web, mobile, SaaS, APIs, databases, and digital products, providing a strong engineering foundation for AI solutions.",
+      "Webnox digital brings 15+ years of software development experience across web, mobile, SaaS, APIs, databases, and digital products, providing a strong engineering foundation for AI solutions.",
   },
   {
     id: "complete-product",
@@ -31,7 +31,7 @@ const WHY_CHOOSE_ITEMS: CapabilityItem[] = [
     icon: <PackageCheck className="w-4 h-4" />,
     heading: "Complete Product, Not Just an MVP",
     description:
-      "Webnox focuses on delivering the complete AI product within the planned development timeline, rather than using the initial delivery phase only to provide an MVP.",
+      "Webnox digital focuses on delivering the complete AI product within the planned development timeline, rather than using the initial delivery phase only to provide an MVP.",
   },
   {
     id: "forward-deployed",
@@ -47,7 +47,7 @@ const WHY_CHOOSE_ITEMS: CapabilityItem[] = [
     icon: <Sparkles className="w-4 h-4" />,
     heading: "AI-Native by Approach",
     description:
-      "As an AI-native company, Webnox uses AI across our own research, planning, development, testing, analysis and delivery processes. This AI-first way of working helps our teams develop products faster, automate repetitive work, make better technical decisions and continuously improve the solutions we deliver.",
+      "As an AI-native company, Webnox digital uses AI across our own research, planning, development, testing, analysis and delivery processes. This AI-first way of working helps our teams develop products faster, automate repetitive work, make better technical decisions and continuously improve the solutions we deliver.",
   },
 ];
 
@@ -68,10 +68,10 @@ export default function WhyChooseUs() {
         {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto mb-16 sm:mb-20">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[#ff5e00] text-xs font-semibold uppercase tracking-wider mb-4">
-            The Webnox Advantage
+            The Webnox digital Advantage
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-bold text-center leading-[1.2] tracking-tight text-white">
-            Why Businesses Choose Webnox as AI Development Company
+            Why Businesses Choose Webnox digital as AI Development Company
           </h2>
         </div>
 

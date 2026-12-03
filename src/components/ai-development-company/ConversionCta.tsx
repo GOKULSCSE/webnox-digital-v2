@@ -161,8 +161,8 @@ export default function ConversionCta() {
             </p>
 
             {/* Subtext */}
-            <p className="mt-3 text-neutral-400 text-xs sm:text-sm md:text-base font-light leading-relaxed max-w-xl">
-              Talk to Webnox about your requirements and determine the right AI development approach for your product, software, or business workflow.
+            <p className="mt-3 text-neutral-200 text-xs sm:text-sm md:text-base font-normal leading-relaxed max-w-xl">
+              Talk to Webnox digital about your requirements and determine the right AI development approach for your product, software, or business workflow.
             </p>
 
             {/* CTAs */}

@@ -43,11 +43,11 @@ const FAQS_LIST: FaqItem[] = [
     answer:
       "Yes. AI development solutions can be integrated with existing websites, mobile applications, SaaS platforms, APIs, databases, CRMs, ERPs, and internal systems. AI integration can add intelligent search, conversational assistants, document processing, recommendations, automation, AI agents, and predictive functionality without replacing the complete software environment.",
   },
-  {
-    question: "Can Webnox build a complete AI product from scratch?",
-    answer:
-      "Yes. Webnox provides AI software development and custom AI development from requirements and architecture through application development, AI functionality, integrations, testing, and deployment. With 15+ years of software engineering experience, Webnox combines AI and software engineering to build the complete product rather than treating AI as a standalone feature.",
-  },
+  // {
+  //   question: "Can Webnox build a complete AI product from scratch?",
+  //   answer:
+  //     "Yes. Webnox provides AI software development and custom AI development from requirements and architecture through application development, AI functionality, integrations, testing, and deployment. With 15+ years of software engineering experience, Webnox combines AI and software engineering to build the complete product rather than treating AI as a standalone feature.",
+  // },
 ];
 
 export default function FaqAccordion() {
