@@ -115,9 +115,9 @@ export default function ServicesRange() {
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#12141a] leading-tight">
             Our Core Artificial Intelligence Consulting Services
           </h2>
-          <p className="mt-3 sm:mt-5 text-neutral-600 text-xs sm:text-sm md:text-base leading-relaxed">
+          {/* <p className="mt-3 sm:mt-5 text-neutral-600 text-xs sm:text-sm md:text-base leading-relaxed">
             End-to-end AI strategy, readiness auditing, machine learning engineering, and production implementation tailored to your enterprise stack.
-          </p>
+          </p> */}
         </div>
 
         {/* Dynamic Feature Carousel */}

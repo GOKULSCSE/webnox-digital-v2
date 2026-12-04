@@ -73,108 +73,71 @@ export default function ComparisonTable() {
           </p>
         </div>
 
-        {/* Desktop Table View (lg and up) */}
-        <div className="hidden lg:block rounded-3xl border border-neutral-200/90 bg-white shadow-[0_16px_50px_rgba(0,0,0,0.04)] overflow-hidden">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-neutral-200 bg-neutral-50/90 text-xs font-mono font-bold tracking-wider text-neutral-500 uppercase">
-                <th className="py-5 px-6 w-[24%]">Engagement Model</th>
-                <th className="py-5 px-6 w-[25%]">Typical Focus</th>
-                <th className="py-5 px-6 w-[26%]">Deliverables</th>
-                <th className="py-5 px-6 w-[25%]">Best Suited For</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-neutral-200/80">
-              {COMPARISON_ROWS.map((row) => (
-                <tr
-                  key={row.id}
-                  className={`group transition-colors ${
-                    row.highlighted
-                      ? "bg-orange-50/[0.35] hover:bg-orange-50/[0.5]"
-                      : "hover:bg-neutral-50/60"
-                  }`}
-                >
-                  <td className="py-6 px-6 align-top">
-                    <span
-                      className={`inline-block text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded mb-1.5 ${
-                        row.highlighted
-                          ? "bg-[#ff5e00] text-white"
-                          : "bg-neutral-100 text-neutral-500"
-                      }`}
-                    >
-                      {row.tag}
-                    </span>
-                    <h3 className="text-base font-bold text-neutral-900 leading-snug">
-                      {row.model}
-                    </h3>
-                  </td>
+        {/* Single Unified Comparison Matrix (Desktop 4-Column Grid + Mobile Stacked View) */}
+        <div className="rounded-3xl border border-neutral-200/90 bg-white shadow-[0_16px_50px_rgba(0,0,0,0.04)] overflow-hidden">
+          {/* Desktop Column Headers */}
+          <div className="hidden lg:grid lg:grid-cols-[24%_25%_26%_25%] border-b border-neutral-200 bg-neutral-50/90 text-xs font-mono font-bold tracking-wider text-neutral-500 uppercase">
+            <div className="py-5 px-6">Engagement Model</div>
+            <div className="py-5 px-6">Typical Focus</div>
+            <div className="py-5 px-6">Deliverables</div>
+            <div className="py-5 px-6">Best Suited For</div>
+          </div>
 
-                  <td className="py-6 px-6 text-sm text-neutral-700 leading-relaxed align-top">
-                    {row.focus}
-                  </td>
+          {/* Single Unified Comparison Rows */}
+          <div className="divide-y divide-neutral-200/80">
+            {COMPARISON_ROWS.map((row) => (
+              <div
+                key={row.id}
+                className={`group grid grid-cols-1 lg:grid-cols-[24%_25%_26%_25%] transition-colors ${
+                  row.highlighted
+                    ? "bg-orange-50/[0.35] hover:bg-orange-50/[0.5]"
+                    : "hover:bg-neutral-50/60"
+                }`}
+              >
+                {/* Col 1: Engagement Model & Tag */}
+                <div className="p-5 pb-3 sm:px-7 lg:py-6 lg:px-6">
+                  <span
+                    className={`inline-block text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-0.5 rounded mb-2 lg:mb-1.5 ${
+                      row.highlighted
+                        ? "bg-[#ff5e00] text-white"
+                        : "bg-neutral-100 text-neutral-500"
+                    }`}
+                  >
+                    {row.tag}
+                  </span>
+                  <h3 className="text-lg lg:text-base font-bold text-neutral-900 leading-snug">
+                    {row.model}
+                  </h3>
+                </div>
 
-                  <td className="py-6 px-6 text-sm text-neutral-700 leading-relaxed align-top">
-                    {row.deliverables}
-                  </td>
-
-                  <td className="py-6 px-6 text-sm text-neutral-700 leading-relaxed align-top">
-                    {row.bestFor}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Mobile / Tablet Card View (below lg) */}
-        <div className="lg:hidden flex flex-col gap-5 sm:gap-6">
-          {COMPARISON_ROWS.map((row) => (
-            <div
-              key={row.id}
-              className={`rounded-3xl p-5 sm:p-7 border shadow-sm flex flex-col gap-4 ${
-                row.highlighted
-                  ? "bg-orange-50/40 border-[#ff5e00]/40"
-                  : "bg-white border-neutral-200"
-              }`}
-            >
-              <div className="flex items-center justify-between pb-3 border-b border-neutral-200/70">
-                <span
-                  className={`text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-0.5 rounded ${
-                    row.highlighted
-                      ? "bg-[#ff5e00] text-white"
-                      : "bg-neutral-100 text-neutral-500"
-                  }`}
-                >
-                  {row.tag}
-                </span>
-              </div>
-
-              <h3 className="text-lg font-bold text-neutral-900">{row.model}</h3>
-
-              <div className="space-y-3 text-xs sm:text-sm">
-                <div>
-                  <span className="block font-bold uppercase tracking-wider text-neutral-900 text-[11px] mb-0.5">
+                {/* Col 2: Typical Focus */}
+                <div className="px-5 py-2 sm:px-7 lg:py-6 lg:px-6 text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                  <span className="lg:hidden block font-bold uppercase tracking-wider text-neutral-900 text-[11px] mb-0.5">
                     Typical Focus:
                   </span>
-                  <p className="text-neutral-600 leading-relaxed">{row.focus}</p>
+                  <p>{row.focus}</p>
                 </div>
 
-                <div>
-                  <span className="block font-bold uppercase tracking-wider text-neutral-900 text-[11px] mb-0.5">
+                {/* Col 3: Deliverables */}
+                <div className="px-5 py-2 sm:px-7 lg:py-6 lg:px-6 text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                  <span className="lg:hidden block font-bold uppercase tracking-wider text-neutral-900 text-[11px] mb-0.5">
                     Deliverables:
                   </span>
-                  <p className="text-neutral-600 leading-relaxed">{row.deliverables}</p>
+                  <p>{row.deliverables}</p>
                 </div>
 
-                <div className="p-3 rounded-xl bg-white/80 border border-neutral-200/70 text-xs">
-                  <span className="block font-bold uppercase tracking-wider text-neutral-900 text-[11px] mb-0.5">
-                    Best Suited For:
-                  </span>
-                  <p className="text-neutral-600 leading-relaxed">{row.bestFor}</p>
+                {/* Col 4: Best Suited For */}
+                <div className="px-5 pt-2 pb-5 sm:px-7 lg:py-6 lg:px-6 text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                  <div className="p-3 rounded-xl bg-white/80 border border-neutral-200/70 lg:p-0 lg:rounded-none lg:bg-transparent lg:border-0">
+                    <span className="lg:hidden block font-bold uppercase tracking-wider text-neutral-900 text-[11px] mb-0.5">
+                      Best Suited For:
+                    </span>
+                    <p>{row.bestFor}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

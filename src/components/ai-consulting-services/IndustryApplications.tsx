@@ -99,10 +99,10 @@ const INDUSTRY_SECTORS: IndustrySector[] = [
 
 export default function IndustryApplications() {
   const [cardDims, setCardDims] = React.useState({
-    width: 440,
-    height: 330,
+    width: 460,
+    height: 410,
     cardDistance: 48,
-    verticalDistance: 55,
+    verticalDistance: 48,
   });
 
   React.useEffect(() => {
@@ -110,31 +110,31 @@ export default function IndustryApplications() {
       const w = window.innerWidth;
       if (w < 420) {
         setCardDims({
-          width: Math.max(270, w - 40),
-          height: 295,
-          cardDistance: 22,
-          verticalDistance: 32,
+          width: Math.max(290, w - 32),
+          height: 430,
+          cardDistance: 20,
+          verticalDistance: 28,
         });
       } else if (w < 640) {
         setCardDims({
-          width: Math.min(360, w - 56),
-          height: 310,
-          cardDistance: 32,
-          verticalDistance: 40,
+          width: Math.min(370, w - 48),
+          height: 400,
+          cardDistance: 28,
+          verticalDistance: 34,
         });
       } else if (w < 1024) {
         setCardDims({
-          width: 400,
-          height: 315,
-          cardDistance: 42,
-          verticalDistance: 50,
+          width: 420,
+          height: 395,
+          cardDistance: 40,
+          verticalDistance: 44,
         });
       } else {
         setCardDims({
-          width: 440,
-          height: 330,
+          width: 460,
+          height: 410,
           cardDistance: 48,
-          verticalDistance: 55,
+          verticalDistance: 48,
         });
       }
     };
@@ -199,7 +199,7 @@ export default function IndustryApplications() {
             </p>
           </div>
 
-          <div className="lg:col-span-7 relative w-full h-[380px] sm:h-[480px] lg:h-[600px] flex items-center justify-center">
+          <div className="lg:col-span-7 relative w-full h-[480px] sm:h-[520px] lg:h-[620px] flex items-center justify-center">
             <CardSwap
               width={cardDims.width}
               height={cardDims.height}
@@ -226,7 +226,7 @@ export default function IndustryApplications() {
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 pointer-events-none select-none"
                         draggable={false}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/35 pointer-events-none" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/35 pointer-events-none" />
                     </div>
 
                     <div className="relative z-10 p-4 sm:p-5 flex items-center justify-between">
@@ -238,18 +238,18 @@ export default function IndustryApplications() {
                       </div>
                     </div>
 
-                    <div className="relative z-10 p-4 sm:p-6 bg-gradient-to-t from-black/90 via-black/60 to-transparent pt-6 sm:pt-10">
-                      <h3 className="text-lg sm:text-xl font-bold text-white mb-1.5 tracking-tight drop-shadow-md leading-snug">
+                    <div className="relative z-10 p-4 sm:p-6 bg-gradient-to-t from-black/95 via-black/80 to-transparent pt-6 sm:pt-8">
+                      <h3 className="text-base sm:text-xl font-bold text-white mb-2 tracking-tight drop-shadow-md leading-snug">
                         {sector.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed font-normal line-clamp-2 drop-shadow-sm mb-2.5">
+                      <p className="text-xs sm:text-[13px] text-neutral-200 leading-relaxed font-normal drop-shadow-sm mb-3">
                         {sector.content}
                       </p>
-                      <div className="pt-2 border-t border-white/15">
+                      <div className="pt-2.5 border-t border-white/15">
                         <h4 className="text-[10px] font-mono uppercase tracking-wider text-[#ff8935] font-semibold">
                           Top Use Cases:
                         </h4>
-                        <p className="text-[11px] sm:text-xs text-neutral-200 leading-snug mt-0.5 line-clamp-1">
+                        <p className="text-[11px] sm:text-xs text-neutral-200 leading-relaxed mt-0.5">
                           {sector.topUseCases}
                         </p>
                       </div>
