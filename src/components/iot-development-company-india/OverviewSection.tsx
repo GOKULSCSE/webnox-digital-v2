@@ -42,7 +42,7 @@ export default function OverviewSection() {
             Custom IoT Development Company in India Built for Business Efficiency
           </h2>
           <p className="mt-5 sm:mt-6 text-neutral-600 text-sm sm:text-base md:text-lg leading-relaxed">
-            For fourteen years, we have helped businesses adopt IoT with confidence, delivering secure, scalable solutions that meet real needs, budgets and timelines.
+            For fifteen years, we have helped businesses adopt IoT with confidence, delivering secure, scalable solutions that meet real needs, budgets and timelines.
           </p>
           <p className="mt-4 text-neutral-600 text-sm sm:text-base md:text-lg leading-relaxed">
             Webnox Technologies is an end-to-end IoT (Internet of Things) development company in India, delivering custom IoT apps, software and connected solutions for diverse industries. We help businesses automate operations, reduce costs, gain real time insights and improve customer experiences. Our IoT development services cover complete solution design, device integration, data platforms and application development. We focus on building reliable, scalable systems aligned to your goals, budget and delivery timelines while ensuring long term value and business growth.

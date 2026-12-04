@@ -14,8 +14,7 @@ import ScopingCta from "@/components/iot-development-company-india/ScopingCta";
 import Footer from "@/components/ai-services/Footer";
 
 const PAGE_TITLE = "IOT Development Company India | Top IOT Development Services";
-const PAGE_DESC =
-  "As a custom IoT development company in India, we build smart, scalable, secure IoT software and apps for all industries to automate tasks and drive growth.";
+const PAGE_DESC ="As a custom IOT development company in India, we build smart, scalable, secure IOT software and apps for all industries. Automate business tasks & drive growth with our custom IoT development services.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
