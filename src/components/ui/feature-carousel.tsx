@@ -215,12 +215,14 @@ interface FeatureCarouselProps {
   features?: FeatureItem[];
   theme?: "webnox" | "blue" | "dark";
   className?: string;
+  headingLevel?: "h3" | "h4";
 }
 
 export function FeatureCarousel({
   features = WEBNOX_SERVICES_FEATURES,
   theme = "webnox",
   className = "",
+  headingLevel,
 }: FeatureCarouselProps) {
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState<number>(1);
@@ -682,9 +684,23 @@ export function FeatureCarousel({
                     )}
                   >
                     {/* Service Badge Tag */}
-                    <div className="bg-white/95 backdrop-blur-md text-[#12141a] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider w-fit shadow-md mb-2.5">
-                      {index + 1} • {feature.label}
-                    </div>
+                    {headingLevel === "h3" ? (
+                      <h3 className="bg-white/95 backdrop-blur-md text-[#12141a] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider w-fit shadow-md mb-2.5">
+                        {/^\d+\./.test(feature.label)
+                          ? feature.label
+                          : `${index + 1} • ${feature.label}`}
+                      </h3>
+                    ) : headingLevel === "h4" ? (
+                      <h4 className="bg-white/95 backdrop-blur-md text-[#12141a] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider w-fit shadow-md mb-2.5">
+                        {/^\d+\./.test(feature.label)
+                          ? feature.label
+                          : `${index + 1} • ${feature.label}`}
+                      </h4>
+                    ) : (
+                      <div className="bg-white/95 backdrop-blur-md text-[#12141a] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider w-fit shadow-md mb-2.5">
+                        {index + 1} • {feature.label}
+                      </div>
+                    )}
 
                     {/* Description */}
                     <p className="text-white font-medium text-xs sm:text-sm leading-relaxed drop-shadow-sm tracking-tight mb-4">

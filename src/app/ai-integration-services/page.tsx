@@ -15,7 +15,7 @@ import Footer from "@/components/ai-services/Footer";
 
 const PAGE_TITLE = "AI Integration Services | Webnox Digital";
 const PAGE_DESC =
-  "Connect LLMs, RAG pipelines, and autonomous AI agents with your CRM, ERP, and enterprise apps without full software rebuilds. Book a scoping call today.";
+  "Webnox Digital delivers AI integration services, LLM integration, and AI agents for your CRM, ERP, and business apps without full rebuilds. Talk to our AI experts.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,

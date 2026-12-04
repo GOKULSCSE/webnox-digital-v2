@@ -78,7 +78,7 @@ export default function ProductionWorkflows() {
             </div>
 
             {/* Visual Flow Pill */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-medium">
+            {/* <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-medium">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.06] border border-white/10 text-neutral-200">
                 <MessageSquare className="w-4 h-4 text-[#FF7230]" />
                 WhatsApp PDF
@@ -104,7 +104,7 @@ export default function ProductionWorkflows() {
                 <FileSpreadsheet className="w-4 h-4 text-white" />
                 Tally Prime
               </span>
-            </div>
+            </div> */}
           </div>
 
           {/* 4-Stage Grid */}

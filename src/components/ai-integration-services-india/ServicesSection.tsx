@@ -89,7 +89,7 @@ export default function ServicesSection() {
 
         {/* Full-Width Interactive Feature Carousel */}
         <div className="max-w-[1600px] mx-auto">
-          <FeatureCarousel features={INTEGRATION_CAROUSEL_FEATURES} />
+          <FeatureCarousel features={INTEGRATION_CAROUSEL_FEATURES} headingLevel="h3" />
         </div>
       </div>
     </section>

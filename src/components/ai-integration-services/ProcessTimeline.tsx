@@ -126,16 +126,6 @@ export default function ProcessTimeline() {
             ))}
           </Stepper>
         </div>
-
-        {/* Semantic SEO Block so all 6 H3 steps remain in the DOM */}
-        <div className="sr-only">
-          {STEPS_DATA.map((step) => (
-            <div key={step.number}>
-              <h3>{step.fullTitle}</h3>
-              <p>{step.summary}</p>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
