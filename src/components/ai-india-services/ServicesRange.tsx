@@ -21,7 +21,7 @@ import {
 export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
   {
     id: "custom-ai-dev",
-    label: "01. Custom AI Development",
+    label: " Custom AI Development",
     category: "Tailored AI Engineering",
     lucideIcon: <Brain className="w-4 h-4" />,
     image: "/images/services/custom-llm.jpg",
@@ -38,7 +38,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "ai-software-dev",
-    label: "02. AI Software Development",
+    label: "AI Software Development",
     category: "Intelligent Software & SaaS",
     lucideIcon: <Code2 className="w-4 h-4" />,
     image: "/images/services/generative-ai.jpg",
@@ -55,7 +55,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "gen-ai-dev",
-    label: "03. Generative AI Development",
+    label: "Generative AI Development",
     category: "Content & Knowledge Synthesis",
     lucideIcon: <Sparkles className="w-4 h-4" />,
     image: "/images/services/fine-tuning.jpg",
@@ -72,7 +72,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "ai-agent-dev",
-    label: "04. AI Agent Development",
+    label: "AI Agent Development",
     category: "Autonomous Multi-Step Agents",
     lucideIcon: <Bot className="w-4 h-4" />,
     image: "/images/services/ai-agent-workflows.jpg",
@@ -89,7 +89,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "ai-app-dev",
-    label: "05. AI Application Development",
+    label: "AI Application Development",
     category: "Web & Mobile AI Apps",
     lucideIcon: <Smartphone className="w-4 h-4" />,
     image: "/images/services/rag-development.jpg",
@@ -106,7 +106,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "llm-app-dev",
-    label: "06. LLM Application Development",
+    label: "LLM Application Development",
     category: "LLM & Fine-Tuning Services",
     lucideIcon: <Cpu className="w-4 h-4" />,
     image: "/images/services/custom-llm.jpg",
@@ -123,7 +123,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "custom-rag-dev",
-    label: "07. Custom RAG Development",
+    label: "Custom RAG Development",
     category: "Vector Retrieval & Knowledge",
     lucideIcon: <Database className="w-4 h-4" />,
     image: "/images/services/rag-development.jpg",
@@ -140,7 +140,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "ai-integration-services",
-    label: "08. AI Integration Services",
+    label: "AI Integration Services",
     category: "CRM, ERP & API Connectors",
     lucideIcon: <Layers className="w-4 h-4" />,
     image: "/images/services/integration.jpg",
@@ -157,7 +157,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "ai-automation-solutions",
-    label: "09. AI Automation Solutions",
+    label: "AI Automation Solutions",
     category: "Workflow & Rules Automation",
     lucideIcon: <Workflow className="w-4 h-4" />,
     image: "/images/services/deployment.jpg",
@@ -174,7 +174,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "ml-predictive-analytics",
-    label: "10. Machine Learning and Predictive Analytics",
+    label: "Machine Learning and Predictive Analytics",
     category: "Predictive Intelligence",
     lucideIcon: <TrendingUp className="w-4 h-4" />,
     image: "/images/services/custom-llm.jpg",
@@ -191,7 +191,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "enterprise-copilots",
-    label: "11. Enterprise AI Copilot Development",
+    label: "Enterprise AI Copilot Development",
     category: "Contextual Employee Assistance",
     lucideIcon: <Glasses className="w-4 h-4" />,
     image: "/images/services/generative-ai.jpg",
@@ -208,7 +208,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "voice-ai-apps",
-    label: "12. AI Voice Application Development",
+    label: "AI Voice Application Development",
     category: "Conversational Voice Agents",
     lucideIcon: <Mic className="w-4 h-4" />,
     image: "/images/services/ai-agent-workflows.jpg",

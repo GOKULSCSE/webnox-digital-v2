@@ -33,7 +33,7 @@ const SERVICES_DATA: ServiceItem[] = [
   {
     id: "custom-ai",
     number: "01",
-    title: "01. Custom AI Development",
+    title: "Custom AI Development",
     category: "core",
     categoryLabel: "Custom AI",
     icon: Brain,
@@ -49,7 +49,7 @@ const SERVICES_DATA: ServiceItem[] = [
   {
     id: "ai-software",
     number: "02",
-    title: "02. AI Software Development",
+    title: "AI Software Development",
     category: "core",
     categoryLabel: "Software Engineering",
     icon: Code2,
@@ -65,7 +65,7 @@ const SERVICES_DATA: ServiceItem[] = [
   {
     id: "generative-ai",
     number: "03",
-    title: "03. Generative AI Development",
+    title: "Generative AI Development",
     category: "genai",
     categoryLabel: "Generative AI",
     icon: Sparkles,
@@ -81,7 +81,7 @@ const SERVICES_DATA: ServiceItem[] = [
   {
     id: "ai-agents",
     number: "04",
-    title: "04. AI Agent Development",
+    title: "AI Agent Development",
     category: "agents",
     categoryLabel: "Autonomous Agents",
     icon: Bot,
@@ -97,7 +97,7 @@ const SERVICES_DATA: ServiceItem[] = [
   {
     id: "ai-applications",
     number: "05",
-    title: "05. AI Application Development",
+    title: "AI Application Development",
     category: "core",
     categoryLabel: "App Development",
     icon: Smartphone,
@@ -113,7 +113,7 @@ const SERVICES_DATA: ServiceItem[] = [
   {
     id: "llm-applications",
     number: "06",
-    title: "06. LLM Application Development",
+    title: "LLM Application Development",
     category: "genai",
     categoryLabel: "LLM Engineering",
     icon: Cpu,
@@ -129,7 +129,7 @@ const SERVICES_DATA: ServiceItem[] = [
   {
     id: "custom-rag",
     number: "07",
-    title: "07. Custom RAG Development",
+    title: "Custom RAG Development",
     category: "genai",
     categoryLabel: "RAG & Vector",
     icon: Database,
@@ -145,7 +145,7 @@ const SERVICES_DATA: ServiceItem[] = [
   {
     id: "ai-integration",
     number: "08",
-    title: "08. AI Integration Services",
+    title: "AI Integration Services",
     category: "automation",
     categoryLabel: "Systems Integration",
     icon: Layers,
@@ -161,7 +161,7 @@ const SERVICES_DATA: ServiceItem[] = [
   {
     id: "ai-automation",
     number: "09",
-    title: "09. AI Automation Solutions",
+    title: "AI Automation Solutions",
     category: "automation",
     categoryLabel: "Intelligent Automation",
     icon: Workflow,
@@ -177,7 +177,7 @@ const SERVICES_DATA: ServiceItem[] = [
   {
     id: "ml-predictive",
     number: "10",
-    title: "10. Machine Learning and Predictive Analytics",
+    title: "Machine Learning and Predictive Analytics",
     category: "automation",
     categoryLabel: "Machine Learning",
     icon: TrendingUp,
@@ -193,7 +193,7 @@ const SERVICES_DATA: ServiceItem[] = [
   {
     id: "enterprise-copilot",
     number: "11",
-    title: "11. Enterprise AI Copilot Development",
+    title: "Enterprise AI Copilot Development",
     category: "agents",
     categoryLabel: "Enterprise Copilots",
     icon: Glasses,
@@ -209,7 +209,7 @@ const SERVICES_DATA: ServiceItem[] = [
   {
     id: "voice-ai",
     number: "12",
-    title: "12. AI Voice Application Development",
+    title: "AI Voice Application Development",
     category: "agents",
     categoryLabel: "Voice AI",
     icon: Mic,

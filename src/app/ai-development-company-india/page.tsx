@@ -7,7 +7,7 @@ import Hero from "@/components/ai-india-services/Hero";
 import OverviewMetrics from "@/components/ai-india-services/OverviewMetrics";
 import ServicesRange from "@/components/ai-india-services/ServicesRange";
 import Testimonials from "@/components/ai-services/Testimonials";
-import ProjectsShowcase from "@/components/ai-india-services/ProjectsShowcase";
+import ProjectsShowcase from "@/components/ai-services/ProjectsShowcase";
 import SolutionsGrid from "@/components/ai-india-services/SolutionsGrid";
 import WhyChooseUs from "@/components/ai-india-services/WhyChooseUs";
 import ProcessTimeline from "@/components/ai-india-services/ProcessTimeline";
@@ -49,6 +49,10 @@ export default function AiDevelopmentCompanyIndiaPage() {
         {/* Moving Beyond Simple Demos: We Build AI That Actually Works in Production & Key Metrics */}
         <OverviewMetrics />
 
+        {/* 4-Week AI Development Process with Interactive Stepper */}
+        <ProcessTimeline />
+         {/* 6-Layer AI Development Architecture with Magic Bento */}
+        <SolutionsGrid />
         {/* 12 Core AI Development Services with Feature Carousel & Mid-Page CTA */}
         <ServicesRange />
 
@@ -58,14 +62,11 @@ export default function AiDevelopmentCompanyIndiaPage() {
         {/* Featured Case Studies with Signature Projects Showcase Slider */}
         <ProjectsShowcase />
 
-        {/* 6-Layer AI Development Architecture with Magic Bento */}
-        <SolutionsGrid />
+       
 
         {/* Why Choose Webnox - Dark Obsidian Section with 3-Column Interactive Layout */}
         <WhyChooseUs />
 
-        {/* 4-Week AI Development Process with Interactive Stepper */}
-        <ProcessTimeline />
 
         {/* Mid-Page Call-To-Action Banner with Halftone Dot Matrix & PatternWaves */}
         <ConversionCta />

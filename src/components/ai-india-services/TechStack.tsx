@@ -176,9 +176,9 @@ export default function TechStack() {
                 />
               </div>
 
-              <h3 className="mt-6 text-sm sm:text-base font-bold text-neutral-800 text-center tracking-tight">
+              {/* <h3 className="mt-6 text-sm sm:text-base font-bold text-neutral-800 text-center tracking-tight">
                 {cat.title}
-              </h3>
+              </h3> */}
             </div>
           ))}
         </div>

@@ -9,7 +9,7 @@ import MobileTechStack, {
 const TECH_CATEGORIES = [
   {
     shortTitle: "Foundation Models & Open Weights",
-    body: "Claude 3.5 Sonnet, GPT-4o, Gemini, Meta Llama 3.3, Mistral, Qwen 2.5",
+    // body: "Claude 3.5 Sonnet, GPT-4o, Gemini, Meta Llama 3.3, Mistral, Qwen 2.5",
     folderItems: [
       "Claude 3.5 Sonnet",
       "GPT-4o & Gemini",
@@ -19,7 +19,7 @@ const TECH_CATEGORIES = [
   },
   {
     shortTitle: "Orchestration, Guardrails & Memory",
-    body: "LangGraph, LlamaIndex, Model Context Protocol (MCP), Redis, Presidio PII Masking",
+    // body: "LangGraph, LlamaIndex, Model Context Protocol (MCP), Redis, Presidio PII Masking",
     folderItems: [
       "LangGraph & LlamaIndex",
       "Model Context Protocol",
@@ -29,7 +29,7 @@ const TECH_CATEGORIES = [
   },
   {
     shortTitle: "Vector Databases & Search Engines",
-    body: "pgvector, Qdrant, Pinecone, Milvus, Weaviate, Elasticsearch",
+    // body: "pgvector, Qdrant, Pinecone, Milvus, Weaviate, Elasticsearch",
     folderItems: [
       "pgvector & Qdrant",
       "Pinecone & Milvus",
@@ -39,7 +39,7 @@ const TECH_CATEGORIES = [
   },
   {
     shortTitle: "Channels, Testing & Hosting",
-    body: "WhatsApp Cloud API, HMAC SHA-256 Webhooks, RAGAS, DeepEval, vLLM, Docker, Kubernetes",
+    // body: "WhatsApp Cloud API, HMAC SHA-256 Webhooks, RAGAS, DeepEval, vLLM, Docker, Kubernetes",
     folderItems: [
       "WhatsApp Cloud API",
       "HMAC SHA-256 Webhooks",
@@ -88,9 +88,9 @@ export default function TechStack() {
                   physics={true}
                 />
               </div>
-              <p className="mt-4 text-center text-xs sm:text-sm text-neutral-600 font-medium max-w-xs">
+              {/* <p className="mt-4 text-center text-xs sm:text-sm text-neutral-600 font-medium max-w-xs">
                 {cat.body}
-              </p>
+              </p> */}
             </div>
           ))}
         </div>

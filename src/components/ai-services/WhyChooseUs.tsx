@@ -16,7 +16,6 @@ interface CapabilityItem {
   icon: React.ReactNode;
   heading: string;
   description: string;
-  bullets: string[];
 }
 
 const CAPABILITIES: CapabilityItem[] = [
@@ -27,12 +26,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "1. AI-Native Engineering Workflow",
     description:
       "AI is considered across application planning, coding, testing and deployment, helping identify opportunities for automation throughout the development lifecycle.",
-    bullets: [
-      "AI considered across application planning and system architecture",
-      "Automated testing and coding workflows integrated early",
-      "Continuous identification of automation opportunities across lifecycle",
-      "Streamlined deployment pipelines with production-ready AI models",
-    ],
   },
   {
     id: "business-data",
@@ -41,12 +34,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "2. Business Data Connected to AI",
     description:
       "We connect AI applications with relevant business documents, databases, APIs and internal systems so outputs can use context specific to your operations.",
-    bullets: [
-      "Direct integration with proprietary business documents and knowledge bases",
-      "Secure connectivity to relational databases and data lakes",
-      "Context-aware outputs tailored to enterprise workflows",
-      "Controlled data access protocols and API connectors",
-    ],
   },
   {
     id: "model-agnostic",
@@ -55,12 +42,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "3. Model-Agnostic Application Architecture",
     description:
       "We select AI models according to the use case and design integrations around changing technical requirements, helping avoid unnecessary dependence on a single model provider.",
-    bullets: [
-      "Objective model selection tailored strictly to the use case",
-      "Flexible architectural abstraction avoiding single-vendor lock-in",
-      "Dynamic routing and fallback between proprietary and open models",
-      "Adaptable integrations supporting evolving technical requirements",
-    ],
   },
   {
     id: "real-task-evaluation",
@@ -69,12 +50,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "4. AI Evaluation Against Real Tasks",
     description:
       "We assess application performance using representative business scenarios, including response relevance, information extraction, task completion and failure handling.",
-    bullets: [
-      "Rigorous evaluation using representative real-world business scenarios",
-      "Continuous benchmarks for response relevance and contextual precision",
-      "Structured metrics for information extraction and task completion",
-      "Graceful error recovery, fallback, and failure handling policies",
-    ],
   },
   {
     id: "controlled-actions",
@@ -83,12 +58,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "5. Controlled AI Actions and Approvals",
     description:
       "We define which actions an AI application can perform, which data it can access and when a human must review or approve an operation.",
-    bullets: [
-      "Strict definition of executable actions and tool invocations",
-      "Granular role-based access controls for enterprise data",
-      "Configurable human-in-the-loop review and approval checkpoints",
-      "Comprehensive audit logging for regulatory and operational governance",
-    ],
   },
   {
     id: "cost-performance",
@@ -97,12 +66,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "6. Application-Level Cost and Performance Control",
     description:
       "We consider model usage, response latency, caching, request volume and processing requirements to help manage operating costs as application usage grows.",
-    bullets: [
-      "Model usage tracking and inference cost monitoring",
-      "Aggressive semantic caching and request latency optimization",
-      "Dynamic load balancing and request volume throttling",
-      "Predictable infrastructure spend as application usage scales",
-    ],
   },
 ];
 
@@ -182,7 +145,7 @@ export default function WhyChooseUs() {
 
           {/* Middle Column: The Brown Card (Expanded Width) */}
           <div
-            className="lg:col-span-6 relative rounded-[22px] sm:rounded-[34px] border border-white/10 p-5 sm:p-8 md:p-10 grid overflow-hidden shadow-2xl min-h-[360px] sm:min-h-[420px] lg:min-h-[460px]"
+            className="lg:col-span-6 relative rounded-[22px] sm:rounded-[34px] border border-white/10 p-6 sm:p-10 md:p-12 grid overflow-hidden shadow-2xl min-h-[300px] sm:min-h-[360px] lg:min-h-[460px]"
             style={{
               background:
                 "linear-gradient(152.18deg, #60290B -16.91%, #140B06 99.34%)",
@@ -203,74 +166,25 @@ export default function WhyChooseUs() {
 
             {CAPABILITIES.map((item, index) => {
               const isActive = index === activeIndex;
-              const paintId = `paint0_linear_1467_1522_${item.id}`;
-              const clipId = `clip0_1467_1522_${item.id}`;
               return (
                 <div
                   key={item.id}
                   aria-hidden={!isActive}
-                  className={`col-start-1 row-start-1 relative z-10 flex flex-col h-full justify-between transition-all duration-300 ${
+                  className={`col-start-1 row-start-1 relative z-10 flex flex-col h-full justify-center transition-all duration-300 ${
                     isActive
                       ? "opacity-100 translate-y-0"
                       : "opacity-0 translate-y-2 pointer-events-none"
                   }`}
                 >
-                  <div>
-                    {/* Heading */}
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-snug mb-3 sm:mb-4">
-                      {item.heading}
-                    </h3>
+                  {/* Heading */}
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-snug mb-4 sm:mb-5">
+                    {item.heading}
+                  </h3>
 
-                    {/* Description Paragraph */}
-                    <p className="text-xs sm:text-sm text-neutral-200/90 leading-relaxed font-normal mb-6 sm:mb-8">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  {/* 4 Feature Bullet Points with custom brand gradient double-chevron icon */}
-                  <div className="flex flex-col gap-3 pt-4 border-t border-white/10">
-                    {item.bullets.map((bullet, bIdx) => (
-                      <div key={bIdx} className="flex items-start gap-2.5 sm:gap-3">
-                        {/* Custom brand double-chevron SVG bullet */}
-                        <svg
-                          className="w-3.5 h-3.5 flex-shrink-0 mt-0.5 sm:mt-1"
-                          viewBox="0 0 15 15"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                          aria-hidden="true"
-                        >
-                          <g clipPath={`url(#${clipId})`}>
-                            <path
-                              d="M15 15H8L1 8H8L15 15ZM15 8H8L1 1H8L15 8Z"
-                              fill={`url(#${paintId})`}
-                            />
-                          </g>
-                          <defs>
-                            <linearGradient
-                              id={paintId}
-                              x1="1"
-                              y1="11.64"
-                              x2="13.3208"
-                              y2="13.1127"
-                              gradientUnits="userSpaceOnUse"
-                            >
-                              <stop stopColor="#FF7230" />
-                              <stop offset="0.258735" stopColor="#FF6A2F" />
-                              <stop offset="0.439271" stopColor="#FF7631" />
-                              <stop offset="0.697859" stopColor="#FF8935" />
-                              <stop offset="0.996331" stopColor="#FF532B" />
-                            </linearGradient>
-                            <clipPath id={clipId}>
-                              <rect width="15" height="15" fill="white" />
-                            </clipPath>
-                          </defs>
-                        </svg>
-                        <span className="text-xs sm:text-[13px] text-neutral-300 font-medium leading-relaxed">
-                          {bullet}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+                  {/* Description Paragraph */}
+                  <p className="text-sm sm:text-base md:text-lg text-neutral-200/90 leading-relaxed font-normal">
+                    {item.description}
+                  </p>
                 </div>
               );
             })}

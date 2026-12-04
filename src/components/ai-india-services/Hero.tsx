@@ -84,16 +84,16 @@ export default function Hero() {
           {/* Left Column: Heading, Paragraph, and Pill CTA */}
           <div className="lg:col-span-6 flex flex-col items-start text-left z-10">
             {/* Top Pill Tag */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-[#ff8935] text-xs font-semibold uppercase tracking-wider mb-5 backdrop-blur-sm">
+            {/* <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-[#ff8935] text-xs font-semibold uppercase tracking-wider mb-5 backdrop-blur-sm">
               <span className="w-2 h-2 rounded-full bg-[#ff5e00] animate-pulse" />
               <span>Production AI Engineering • India & Global Delivery</span>
-            </div>
+            </div> */}
 
             {/* H1 Headline */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] xl:text-[58px] font-bold text-white tracking-tight leading-[1.12]">
-              Custom AI Development Company in India{" "}
-              <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-[#FF7230] via-[#FF532B] to-[#FF8935]">
-                Production-Grade Generative & Enterprise AI Systems
+              Custom AI Development{" "}
+              <span className="block mt-1.5 text-transparent bg-clip-text bg-gradient-to-r from-[#FF7230] via-[#FF532B] to-[#FF8935]">
+                Company in India
               </span>
             </h1>
 

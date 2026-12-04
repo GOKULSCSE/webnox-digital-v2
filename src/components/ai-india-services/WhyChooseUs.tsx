@@ -16,7 +16,6 @@ interface CapabilityItem {
   icon: React.ReactNode;
   heading: string;
   description: string;
-  bullets: string[];
 }
 
 const CAPABILITIES: CapabilityItem[] = [
@@ -27,12 +26,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "1. AI-Native Development Expertise",
     description:
       "AI capabilities are integrated into software products and business workflows to solve practical challenges, improve processes and support business growth.",
-    bullets: [
-      "15+ years of software engineering heritage applied to AI systems",
-      "Seamless integration into websites, mobile apps, and business software",
-      "Robust error-handling, edge-case mitigation, and deterministic logic",
-      "End-to-end delivery from architecture design to production maintenance",
-    ],
   },
   {
     id: "business-strategy",
@@ -41,12 +34,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "2. Business-Focused AI Strategy",
     description:
       "Every project begins with clear business goals, identifying practical AI opportunities and the right technical approach for measurable outcomes.",
-    bullets: [
-      "Alignment with clear ROI metrics, speed-to-market, and cost savings",
-      "Objective model selection based on accuracy, cost, and latency",
-      "Workflow assessment to ensure AI directly solves the bottleneck",
-      "Pragmatic engineering avoiding speculative demos or vanity tech",
-    ],
   },
   {
     id: "flexible-architecture",
@@ -55,12 +42,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "3. Flexible AI Architecture",
     description:
       "Suitable AI models, RAG pipelines and agent frameworks are selected according to data requirements, performance goals and deployment needs.",
-    bullets: [
-      "Agnostic integration across OpenAI, Claude, Gemini, and open-source models",
-      "Custom vector retrieval and hybrid search pipelines",
-      "Modular components allowing seamless future model upgrades",
-      "Support for private VPC, on-premise, or managed cloud deployments",
-    ],
   },
   {
     id: "security-driven",
@@ -69,12 +50,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "4. Security-Driven Development",
     description:
       "Data privacy, access controls and security requirements are considered throughout the AI development lifecycle.",
-    bullets: [
-      "Strict zero-data-leakage policies ensuring models do not train on your data",
-      "Role-based access control (RBAC) and end-to-end data encryption",
-      "Automated prompt injection, jailbreak, and hallucination guardrails",
-      "Comprehensive compliance alignment with enterprise data standards",
-    ],
   },
   {
     id: "product-growth",
@@ -83,12 +58,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "5. Connected Product and Growth Expertise",
     description:
       "AI engineering, software development and digital marketing capabilities support the product journey from development to market growth.",
-    bullets: [
-      "Over 2,570+ global clients served with 20+ proprietary products built",
-      "Cross-functional synergy across engineering, UX, and market growth",
-      "Continuous optimization through live telemetry and user feedback loops",
-      "Long-term post-launch scalability support and SLA commitments",
-    ],
   },
 ];
 
@@ -176,7 +145,7 @@ export default function WhyChooseUs() {
 
           {/* Middle Column: The Brown Card (Expanded Width) */}
           <div
-            className="lg:col-span-6 relative rounded-[22px] sm:rounded-[34px] border border-white/10 p-5 sm:p-8 md:p-10 grid overflow-hidden shadow-2xl min-h-[360px] sm:min-h-[420px] lg:min-h-[460px]"
+            className="lg:col-span-6 relative rounded-[22px] sm:rounded-[34px] border border-white/10 p-6 sm:p-10 md:p-12 grid overflow-hidden shadow-2xl min-h-[300px] sm:min-h-[360px] lg:min-h-[460px]"
             style={{
               background:
                 "linear-gradient(152.18deg, #60290B -16.91%, #140B06 99.34%)",
@@ -197,73 +166,25 @@ export default function WhyChooseUs() {
 
             {CAPABILITIES.map((item, index) => {
               const isActive = index === activeIndex;
-              const paintId = `paint0_linear_why_choose_ai_${item.id}`;
-              const clipId = `clip0_why_choose_ai_${item.id}`;
               return (
                 <div
                   key={item.id}
                   aria-hidden={!isActive}
-                  className={`col-start-1 row-start-1 relative z-10 flex flex-col h-full justify-between transition-all duration-300 ${
+                  className={`col-start-1 row-start-1 relative z-10 flex flex-col h-full justify-center transition-all duration-300 ${
                     isActive
                       ? "opacity-100 translate-y-0"
                       : "opacity-0 translate-y-2 pointer-events-none"
                   }`}
                 >
-                  <div>
-                    {/* Heading */}
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-snug mb-3 sm:mb-4">
-                      {item.heading}
-                    </h3>
+                  {/* Heading */}
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-snug mb-4 sm:mb-5">
+                    {item.heading}
+                  </h3>
 
-                    {/* Description Paragraph */}
-                    <p className="text-xs sm:text-sm text-neutral-200/90 leading-relaxed font-normal mb-6 sm:mb-8">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  {/* Feature Bullet Points with custom brand gradient double-chevron icon */}
-                  <div className="flex flex-col gap-3 pt-4 border-t border-white/10">
-                    {item.bullets.map((bullet, bIdx) => (
-                      <div key={bIdx} className="flex items-start gap-2.5 sm:gap-3">
-                        <svg
-                          className="w-3.5 h-3.5 flex-shrink-0 mt-0.5 sm:mt-1"
-                          viewBox="0 0 15 15"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                          aria-hidden="true"
-                        >
-                          <g clipPath={`url(#${clipId})`}>
-                            <path
-                              d="M15 15H8L1 8H8L15 15ZM15 8H8L1 1H8L15 8Z"
-                              fill={`url(#${paintId})`}
-                            />
-                          </g>
-                          <defs>
-                            <linearGradient
-                              id={paintId}
-                              x1="1"
-                              y1="11.64"
-                              x2="13.3208"
-                              y2="13.1127"
-                              gradientUnits="userSpaceOnUse"
-                            >
-                              <stop stopColor="#FF7230" />
-                              <stop offset="0.258735" stopColor="#FF6A2F" />
-                              <stop offset="0.439271" stopColor="#FF7631" />
-                              <stop offset="0.697859" stopColor="#FF8935" />
-                              <stop offset="0.996331" stopColor="#FF532B" />
-                            </linearGradient>
-                            <clipPath id={clipId}>
-                              <rect width="15" height="15" fill="white" />
-                            </clipPath>
-                          </defs>
-                        </svg>
-                        <span className="text-xs sm:text-[13px] text-neutral-300 font-medium leading-relaxed">
-                          {bullet}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+                  {/* Description Paragraph */}
+                  <p className="text-sm sm:text-base md:text-lg text-neutral-200/90 leading-relaxed font-normal">
+                    {item.description}
+                  </p>
                 </div>
               );
             })}

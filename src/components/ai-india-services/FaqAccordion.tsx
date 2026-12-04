@@ -122,7 +122,7 @@ export default function FaqAccordion() {
         </div>
 
         {/* Bottom Contact Help */}
-        <div className="mt-12 text-center p-6 rounded-2xl bg-neutral-50 border border-neutral-200/80">
+        {/* <div className="mt-12 text-center p-6 rounded-2xl bg-neutral-50 border border-neutral-200/80">
           <p className="text-xs sm:text-sm text-neutral-600 font-medium">
             Have a question not addressed here? Our AI architects are ready to evaluate your technical needs.
           </p>
@@ -133,7 +133,7 @@ export default function FaqAccordion() {
             <span>Ask Our AI Architects Directly</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </a>
-        </div>
+        </div> */}
       </div>
     </section>
   );

@@ -12,7 +12,6 @@ interface ProcessStepData {
   fullTitle: string;
   summary: string;
   deliverable: string;
-  highlights: { label: string; value: string }[];
 }
 
 const AI_INDIA_STEPS: ProcessStepData[] = [
@@ -24,12 +23,6 @@ const AI_INDIA_STEPS: ProcessStepData[] = [
     summary:
       "We assess your business goals, data and existing systems to define the right AI solution. Our AI development team in India prepares the technical architecture, project scope and delivery plan based on your requirements.",
     deliverable: "AI architecture and project roadmap.",
-    highlights: [
-      { label: "Goals", value: "Business Objectives" },
-      { label: "Audit", value: "Data & Systems Check" },
-      { label: "Tech Stack", value: "Model & Architecture Plan" },
-      { label: "Deliverable", value: "Project Roadmap" },
-    ],
   },
   {
     number: "02",
@@ -39,12 +32,6 @@ const AI_INDIA_STEPS: ProcessStepData[] = [
     summary:
       "We develop the core AI functionality using suitable models, business data and application logic. The prototype is tested against agreed requirements to check its output quality and confirm that the solution meets your business needs.",
     deliverable: "Working AI prototype and initial test results.",
-    highlights: [
-      { label: "Models", value: "Domain Fine-Tuning / RAG" },
-      { label: "Logic", value: "Business Rules & Prompts" },
-      { label: "Quality", value: "Output Verification" },
-      { label: "Deliverable", value: "Working AI Prototype" },
-    ],
   },
   {
     number: "03",
@@ -54,12 +41,6 @@ const AI_INDIA_STEPS: ProcessStepData[] = [
     summary:
       "We connect the AI application with your website, databases and business software using suitable APIs. Our team tests key functions, checks access controls and reviews performance to prepare the application for deployment.",
     deliverable: "Integrated AI application with test results.",
-    highlights: [
-      { label: "APIs", value: "CRM & ERP Connectors" },
-      { label: "Security", value: "Access Control & RBAC" },
-      { label: "Testing", value: "Stress & Concurrency Test" },
-      { label: "Deliverable", value: "Integrated Software" },
-    ],
   },
   {
     number: "04",
@@ -69,12 +50,6 @@ const AI_INDIA_STEPS: ProcessStepData[] = [
     summary:
       "We deploy the completed AI solution to the agreed cloud or on-premises environment. Final checks, technical documentation and handover prepare your application for business use, with ongoing support arranged as required.",
     deliverable: "Deployed AI solution and technical documentation.",
-    highlights: [
-      { label: "Hosting", value: "Cloud / On-Premise" },
-      { label: "Checks", value: "Final Compliance & Audits" },
-      { label: "Handover", value: "100% IP & Documentation" },
-      { label: "Deliverable", value: "Production AI Launch" },
-    ],
   },
 ];
 
@@ -163,7 +138,7 @@ export default function ProcessTimeline() {
                   </p>
 
                   {/* Official Deliverable Tag */}
-                  <div className="mb-6 p-4 rounded-2xl bg-orange-50/70 border border-orange-200/80 flex items-center gap-3">
+                  <div className="mb-2 p-4 rounded-2xl bg-orange-50/70 border border-orange-200/80 flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-[#ff5e00] text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">
                       ✓
                     </div>
@@ -175,23 +150,6 @@ export default function ProcessTimeline() {
                         {step.deliverable}
                       </span>
                     </div>
-                  </div>
-
-                  {/* Key Highlights Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-neutral-200/80">
-                    {step.highlights.map((item, hIdx) => (
-                      <div
-                        key={hIdx}
-                        className="bg-neutral-50/90 p-3.5 rounded-2xl border border-neutral-200/70"
-                      >
-                        <span className="text-[10px] font-bold text-[#ff5e00] uppercase tracking-wider block mb-1">
-                          {item.label}
-                        </span>
-                        <span className="text-xs sm:text-[13px] font-bold text-neutral-800 leading-tight block">
-                          {item.value}
-                        </span>
-                      </div>
-                    ))}
                   </div>
                 </div>
               </Step>
