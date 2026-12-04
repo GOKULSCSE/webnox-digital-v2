@@ -79,19 +79,6 @@ const INDUSTRIES = [
     ],
   },
   {
-    name: "Education and E-Learning",
-    description:
-      "Our Generative AI solutions for education support personalised learning, content creation and student assistance.",
-    icon: <GraduationCap className="w-5 h-5 text-[#FF7230]" />,
-    useCases: [
-      "AI-powered learning assistants",
-      "Personalised tutoring applications",
-      "Educational content generation",
-      "Knowledge-based search",
-      "Student support chatbots",
-    ],
-  },
-  {
     name: "IT, SaaS and Technology",
     description:
       "Our Generative AI solutions for IT and SaaS help businesses add AI features to software products and improve development workflows.",

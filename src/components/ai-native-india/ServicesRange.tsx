@@ -257,7 +257,7 @@ export default function ServicesRange() {
         </div>
 
         {/* Magic Bento Grid with Animated SolutionVisuals for all 14 H3 Services */}
-        <MagicBento
+        {/* <MagicBento
           items={BENTO_SERVICES}
           columns={4}
           rowHeight={290}
@@ -275,7 +275,7 @@ export default function ServicesRange() {
           clickEffect={true}
           textAutoHide={false}
           intro={true}
-        />
+        /> */}
       </div>
     </section>
   );

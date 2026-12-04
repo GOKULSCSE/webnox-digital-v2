@@ -144,7 +144,7 @@ export default function Hero() {
 
         {/* Bottom Client / Partner Bar */}
         <div className="w-full mt-20 sm:mt-24 pt-10 border-t border-white/10">
-          <p className="text-xs sm:text-sm text-neutral-400 font-normal tracking-wide text-center mb-8">
+          {/* <p className="text-xs sm:text-sm text-neutral-400 font-normal tracking-wide text-center mb-8">
             We collaborate closely with our clients to deliver the highest level of service:
           </p>
 
@@ -161,7 +161,7 @@ export default function Hero() {
                 )}
               </React.Fragment>
             ))}
-          </div>
+          </div> */}
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 max-w-5xl mx-auto mt-8 pt-6 border-t border-white/5">
             {AWARDS_LIST.map((award, index) => (

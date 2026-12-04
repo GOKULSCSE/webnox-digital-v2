@@ -17,8 +17,7 @@ import ContactSection from "@/components/generative-ai-development-company-india
 import Footer from "@/components/ai-services/Footer";
 
 const PAGE_TITLE = "Generative AI Development Company in India | Webnox Digital";
-const PAGE_DESC =
-  "Partner with our Indian engineering team for custom Generative AI apps, enterprise LLMs, RAG pipelines, copilots, and autonomous multi-agent AI solutions.";
+const PAGE_DESC ="Webnox Digital is a Generative AI development company in India delivering custom AI applications, LLMs, RAG systems, AI agents, copilots and enterprise AI solutions.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,

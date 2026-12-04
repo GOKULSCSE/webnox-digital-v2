@@ -15,8 +15,7 @@ import FaqAccordion from "@/components/n8n-automation-services/FaqAccordion";
 import Footer from "@/components/ai-services/Footer";
 
 const PAGE_TITLE = "n8n Automation Services | Webnox Digital";
-const PAGE_DESC =
-  "Automate business workflows with custom n8n engineering. Connect APIs, CRMs, ERPs, and AI agents through secure, self-hosted or cloud n8n architectures.";
+const PAGE_DESC ="Automate business workflows with Webnox Digital n8n automation services. Build AI agents, connect APIs, integrate business systems and deploy secure n8n workflows.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,

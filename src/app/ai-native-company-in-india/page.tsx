@@ -16,8 +16,7 @@ import FaqAccordion from "@/components/ai-native-india/FaqAccordion";
 import Footer from "@/components/ai-services/Footer";
 
 const PAGE_TITLE = "AI Native Company in India | Webnox Digital";
-const PAGE_DESC =
-  "Enterprise AI engineering in India delivering custom AI software, autonomous AI agents, LLM integration, and RAG systems built on 15+ years of experience.";
+const PAGE_DESC ="Webnox Digital is an AI native company in India offering AI development services, AI agents, AI software, Generative AI, LLM development and custom AI solutions.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
