@@ -122,9 +122,9 @@ export default function TechStack() {
                   className="mx-auto"
                 />
               </div>
-              <h3 className="mt-5 text-center text-sm font-bold text-[#12141a] leading-snug max-w-[240px]">
+              {/* <h3 className="mt-5 text-center text-sm font-bold text-[#12141a] leading-snug max-w-[240px]">
                 {cat.title}
-              </h3>
+              </h3> */}
             </div>
           ))}
         </div>

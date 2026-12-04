@@ -16,7 +16,6 @@ interface CapabilityItem {
   icon: React.ReactNode;
   heading: string;
   description: string;
-  bullets: string[];
 }
 
 const CAPABILITIES: CapabilityItem[] = [
@@ -27,12 +26,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "1. 15+ Years of Proven Software Stability",
     description:
       "With over 15 years of software engineering experience and 2,570+ client projects delivered globally, we stand out among top AI consulting companies for proven operational maturity.",
-    bullets: [
-      "15+ years of continuous enterprise software engineering",
-      "2,570+ client projects delivered across global markets",
-      "Proven operational maturity beyond short-lived AI wrappers",
-      "Long-term architectural stability and production SLAs",
-    ],
   },
   {
     id: "prototypes",
@@ -41,12 +34,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "2. Working Prototypes Over Theoretical Decks",
     description:
       "Unlike traditional AI consulting firms that deliver static presentations, our team builds working sandbox prototypes within weeks, letting you validate real performance before committing full capital.",
-    bullets: [
-      "Functional PoC sandboxes delivered in weeks, not months",
-      "Test retrieval precision and latency on real company data",
-      "De-risk capital investments with empirical accuracy benchmarks",
-      "Zero wasted spend on static multi-month advisory slides",
-    ],
   },
   {
     id: "consultants",
@@ -55,12 +42,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "3. Dedicated Data and AI Consultants",
     description:
       "You collaborate directly with senior data and AI consultants and backend architects from day one, ensuring clear milestones, fast turnaround cycles and zero middleman account delays.",
-    bullets: [
-      "Direct day-one access to senior AI consultants and architects",
-      "Clear weekly technical milestones and transparent roadmaps",
-      "Fast iteration cycles with zero non-technical middlemen",
-      "Plain-English trade-off reviews on models, latency, and cost",
-    ],
   },
   {
     id: "ownership",
@@ -69,12 +50,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "4. 100% Intellectual Property & Code Ownership",
     description:
       "All custom application source code, prompt libraries, ingestion scripts and vector database setups are delivered directly to your company repositories with zero vendor lock-in or royalties.",
-    bullets: [
-      "Full source code and prompt libraries pushed to your repos",
-      "Ingestion pipelines and vector DBs hosted in your cloud",
-      "Zero recurring licensing royalties or vendor lock-in",
-      "Complete autonomy to extend and scale internally",
-    ],
   },
   {
     id: "security",
@@ -83,12 +58,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "5. Enterprise-Grade Security & Data Isolation",
     description:
       "Your private data remains strictly isolated within your private cloud environment (AWS, Azure or GCP), fully protected by automated PII masking and zero-data-retention API policies.",
-    bullets: [
-      "Isolated private VPC deployments on AWS, Azure, or GCP",
-      "Automated PII masking and role-based access controls",
-      "Certified zero-data-retention enterprise API policies",
-      "Aligned with global GDPR, HIPAA, and SOC 2 standards",
-    ],
   },
   {
     id: "integration",
@@ -97,12 +66,6 @@ const CAPABILITIES: CapabilityItem[] = [
     heading: "6. Seamless Integration with Existing Software",
     description:
       "We integrate custom AI models directly into your daily enterprise tools, including Salesforce, HubSpot, SAP, Zendesk and custom APIs, avoiding costly disruptions to your current workflows.",
-    bullets: [
-      "Native connectors for Salesforce, HubSpot, SAP, and Zendesk",
-      "Custom REST/GraphQL APIs and secure event bus sync",
-      "Zero disruption to established team workflows",
-      "Human-in-the-loop approvals for sensitive actions",
-    ],
   },
 ];
 
@@ -178,7 +141,7 @@ export default function WhyChooseUs() {
 
           {/* Middle Column: The Brown Card */}
           <div
-            className="lg:col-span-6 relative rounded-[22px] sm:rounded-[34px] border border-white/10 p-5 sm:p-8 md:p-10 grid overflow-hidden shadow-2xl min-h-[300px] sm:min-h-[380px] lg:min-h-[460px]"
+            className="lg:col-span-6 relative rounded-[22px] sm:rounded-[34px] border border-white/10 p-6 sm:p-10 md:p-12 grid overflow-hidden shadow-2xl min-h-[300px] sm:min-h-[360px] lg:min-h-[460px]"
             style={{
               background:
                 "linear-gradient(152.18deg, #60290B -16.91%, #140B06 99.34%)",
@@ -198,70 +161,23 @@ export default function WhyChooseUs() {
 
             {CAPABILITIES.map((item, index) => {
               const isActive = index === activeIndex;
-              const paintId = `paint0_linear_consulting_why_${item.id}`;
-              const clipId = `clip0_consulting_why_${item.id}`;
               return (
                 <div
                   key={item.id}
                   aria-hidden={!isActive}
-                  className={`col-start-1 row-start-1 relative z-10 flex flex-col h-full justify-between transition-all duration-300 ${
+                  className={`col-start-1 row-start-1 relative z-10 flex flex-col h-full justify-center transition-all duration-300 ${
                     isActive
                       ? "opacity-100 translate-y-0"
                       : "opacity-0 translate-y-2 pointer-events-none"
                   }`}
                 >
-                  <div>
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-snug mb-3 sm:mb-4">
-                      {item.heading}
-                    </h3>
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-snug mb-4 sm:mb-5">
+                    {item.heading}
+                  </h3>
 
-                    <p className="text-xs sm:text-sm text-neutral-200/90 leading-relaxed font-normal mb-6 sm:mb-8">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col gap-3 pt-4 border-t border-white/10">
-                    {item.bullets.map((bullet, bIdx) => (
-                      <div key={bIdx} className="flex items-start gap-2.5 sm:gap-3">
-                        <svg
-                          className="w-3.5 h-3.5 flex-shrink-0 mt-0.5 sm:mt-1"
-                          viewBox="0 0 15 15"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                          aria-hidden="true"
-                        >
-                          <g clipPath={`url(#${clipId})`}>
-                            <path
-                              d="M15 15H8L1 8H8L15 15ZM15 8H8L1 1H8L15 8Z"
-                              fill={`url(#${paintId})`}
-                            />
-                          </g>
-                          <defs>
-                            <linearGradient
-                              id={paintId}
-                              x1="1"
-                              y1="11.64"
-                              x2="13.3208"
-                              y2="13.1127"
-                              gradientUnits="userSpaceOnUse"
-                            >
-                              <stop stopColor="#FF7230" />
-                              <stop offset="0.258735" stopColor="#FF6A2F" />
-                              <stop offset="0.439271" stopColor="#FF7631" />
-                              <stop offset="0.697859" stopColor="#FF8935" />
-                              <stop offset="0.996331" stopColor="#FF532B" />
-                            </linearGradient>
-                            <clipPath id={clipId}>
-                              <rect width="15" height="15" fill="white" />
-                            </clipPath>
-                          </defs>
-                        </svg>
-                        <span className="text-xs sm:text-[13px] text-neutral-300 font-medium leading-relaxed">
-                          {bullet}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+                  <p className="text-sm sm:text-base md:text-lg text-neutral-200/90 leading-relaxed font-normal">
+                    {item.description}
+                  </p>
                 </div>
               );
             })}

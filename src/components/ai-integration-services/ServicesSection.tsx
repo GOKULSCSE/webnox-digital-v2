@@ -164,16 +164,6 @@ export default function ServicesSection() {
               theme="webnox"
             />
           </div>
-
-          {/* Semantic H3 Block so all 6 H3 headings & descriptions are present in DOM */}
-          <div className="sr-only">
-            {INTEGRATION_CAROUSEL_FEATURES.map((item) => (
-              <div key={item.id}>
-                <h3>{item.label}</h3>
-                <p>{item.description}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

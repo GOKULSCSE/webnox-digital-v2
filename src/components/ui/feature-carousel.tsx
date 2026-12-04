@@ -215,14 +215,14 @@ interface FeatureCarouselProps {
   features?: FeatureItem[];
   theme?: "webnox" | "blue" | "dark";
   className?: string;
-  headingLevel?: "h3" | "h4";
+  headingLevel?: "h3" | "h4" | "none";
 }
 
 export function FeatureCarousel({
   features = WEBNOX_SERVICES_FEATURES,
   theme = "webnox",
   className = "",
-  headingLevel,
+  headingLevel = "h3",
 }: FeatureCarouselProps) {
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState<number>(1);

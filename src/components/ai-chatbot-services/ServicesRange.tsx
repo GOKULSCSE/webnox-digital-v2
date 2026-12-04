@@ -15,7 +15,7 @@ import {
 const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
   {
     id: "custom-ai-chatbot",
-    label: "01. Custom AI Chatbot Development",
+    label: "Custom AI Chatbot Development",
     category: "Tailored Workflows",
     lucideIcon: <Bot className="w-4 h-4" />,
     image: "/images/services/chatbot-custom.jpg",
@@ -26,7 +26,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "generative-ai-chatbot",
-    label: "02. Generative AI Chatbot Development",
+    label: "Generative AI Chatbot Development",
     category: "Brand Voice & Context",
     lucideIcon: <Sparkles className="w-4 h-4" />,
     image: "/images/services/generative-ai.jpg",
@@ -37,7 +37,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "llm-chatbot",
-    label: "03. LLM Chatbot Development Services",
+    label: "LLM Chatbot Development Services",
     category: "Smart Model Routing",
     lucideIcon: <Cpu className="w-4 h-4" />,
     image: "/images/services/custom-llm.jpg",
@@ -48,7 +48,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "rag-chatbot",
-    label: "04. RAG Chatbot Development Solutions",
+    label: "RAG Chatbot Development Solutions",
     category: "Verified Citations",
     lucideIcon: <Database className="w-4 h-4" />,
     image: "/images/services/rag-development.jpg",
@@ -59,7 +59,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "chatbot-integration",
-    label: "05. AI Chatbot Integration Services",
+    label: "AI Chatbot Integration Services",
     category: "CRM & WhatsApp API",
     lucideIcon: <Network className="w-4 h-4" />,
     image: "/images/services/integration.jpg",
@@ -70,7 +70,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "enterprise-chatbot",
-    label: "06. Enterprise AI Chatbot Development",
+    label: "Enterprise AI Chatbot Development",
     category: "DPDP Act Compliant",
     lucideIcon: <ShieldCheck className="w-4 h-4" />,
     image: "/images/services/deployment.jpg",
@@ -81,7 +81,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "voice-multilingual-chatbot",
-    label: "07. AI Voice & Multilingual Chatbot Development",
+    label: "AI Voice & Multilingual Chatbot Development",
     category: "Indic & Hinglish",
     lucideIcon: <Languages className="w-4 h-4" />,
     image: "/images/services/ai-agent-workflows.jpg",
@@ -92,7 +92,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
   },
   {
     id: "chatbot-maintenance",
-    label: "08. AI Chatbot Maintenance and Support Services",
+    label: "AI Chatbot Maintenance and Support Services",
     category: "Continuous Tuning",
     lucideIcon: <Activity className="w-4 h-4" />,
     image: "/images/services/chatbot-maintenance.jpg",

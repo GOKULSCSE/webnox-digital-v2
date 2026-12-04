@@ -90,90 +90,66 @@ export default function ArchitectureGuide() {
           </p>
         </div>
 
-        {/* Desktop Table View (lg and up) */}
-        <div className="hidden lg:block rounded-3xl border border-neutral-200/90 bg-white shadow-[0_16px_50px_rgba(0,0,0,0.04)] overflow-hidden">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-neutral-200 bg-neutral-50/90 text-xs font-mono font-bold tracking-wider text-neutral-500 uppercase">
-                <th className="py-5 px-6 w-[24%]">Chatbot Architecture Tier</th>
-                <th className="py-5 px-6 w-[25%]">When to Choose</th>
-                <th className="py-5 px-6 w-[27%]">Engineering &amp; Integration Scope</th>
-                <th className="py-5 px-6 w-[24%]">Cost &amp; Operating Profile</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-neutral-200/80">
-              {ARCHITECTURE_TIERS.map((tier) => (
-                <tr key={tier.id} className="group hover:bg-orange-50/[0.15] transition-colors">
-                  <td className="py-6 px-6 align-top">
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#ff7230] bg-[#ff7230]/10 px-2 py-0.5 rounded">
-                        {tier.tag}
-                      </span>
-                    </div>
-                    <h3 className="text-base font-bold text-neutral-900 group-hover:text-[#ff7230] transition-colors leading-snug">
-                      {tier.tierName}
-                    </h3>
-                  </td>
+        {/* Single Unified Responsive Matrix (Desktop 4-Column Grid + Mobile Stacked View) */}
+        <div className="rounded-3xl border border-neutral-200/90 bg-white shadow-[0_16px_50px_rgba(0,0,0,0.04)] overflow-hidden">
+          {/* Desktop Column Headers */}
+          <div className="hidden lg:grid lg:grid-cols-[24%_25%_27%_24%] border-b border-neutral-200 bg-neutral-50/90 text-xs font-mono font-bold tracking-wider text-neutral-500 uppercase">
+            <div className="py-5 px-6">Chatbot Architecture Tier</div>
+            <div className="py-5 px-6">When to Choose</div>
+            <div className="py-5 px-6">Engineering &amp; Integration Scope</div>
+            <div className="py-5 px-6">Cost &amp; Operating Profile</div>
+          </div>
 
-                  <td className="py-6 px-6 text-sm text-neutral-700 leading-relaxed align-top">
-                    <p className="text-neutral-600 font-normal">{tier.whenToChoose}</p>
-                  </td>
+          {/* Single Tiers List */}
+          <div className="divide-y divide-neutral-200/80">
+            {ARCHITECTURE_TIERS.map((tier) => (
+              <div
+                key={tier.id}
+                className="group grid grid-cols-1 lg:grid-cols-[24%_25%_27%_24%] hover:bg-orange-50/[0.15] transition-colors"
+              >
+                {/* Col 1: Tier Name & Tag */}
+                <div className="p-6 pb-3 lg:py-6 lg:px-6">
+                  <div className="flex items-center justify-between lg:justify-start gap-2 mb-2 lg:mb-1.5">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#ff7230] bg-[#ff7230]/10 px-2 py-0.5 rounded">
+                      {tier.tag}
+                    </span>
+                    <span className="lg:hidden font-mono text-xs font-bold text-neutral-400">
+                      {tier.number}
+                    </span>
+                  </div>
+                  <h3 className="text-lg lg:text-base font-bold text-neutral-900 group-hover:text-[#ff7230] transition-colors leading-snug">
+                    {tier.tierName}
+                  </h3>
+                </div>
 
-                  <td className="py-6 px-6 text-xs sm:text-sm text-neutral-600 leading-relaxed align-top">
-                    <p className="font-normal">{tier.engineeringScope}</p>
-                  </td>
-
-                  <td className="py-6 px-6 text-xs sm:text-sm text-neutral-600 leading-relaxed align-top bg-neutral-50/40">
-                    <span>{tier.costProfile}</span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Mobile / Tablet Card View (below lg) */}
-        <div className="lg:hidden flex flex-col gap-6">
-          {ARCHITECTURE_TIERS.map((tier) => (
-            <div
-              key={tier.id}
-              className="bg-white rounded-3xl p-6 sm:p-7 border border-neutral-200 shadow-sm flex flex-col gap-4"
-            >
-              <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#ff7230] bg-[#ff7230]/10 px-2 py-0.5 rounded">
-                  {tier.tag}
-                </span>
-                <span className="font-mono text-xs font-bold text-neutral-400">
-                  {tier.number}
-                </span>
-              </div>
-
-              <h3 className="text-lg font-bold text-neutral-900">{tier.tierName}</h3>
-
-              <div className="space-y-3 text-xs sm:text-sm">
-                <div>
-                  <span className="block font-bold uppercase tracking-wider text-neutral-900 text-[11px] mb-0.5">
+                {/* Col 2: When to Choose */}
+                <div className="px-6 py-2 lg:py-6 lg:px-6 text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                  <span className="lg:hidden block font-bold uppercase tracking-wider text-neutral-900 text-[11px] mb-1">
                     When to Choose:
                   </span>
-                  <p className="text-neutral-600 leading-relaxed">{tier.whenToChoose}</p>
+                  <p className="text-neutral-600 font-normal">{tier.whenToChoose}</p>
                 </div>
 
-                <div>
-                  <span className="block font-bold uppercase tracking-wider text-neutral-900 text-[11px] mb-0.5">
+                {/* Col 3: Engineering Scope */}
+                <div className="px-6 py-2 lg:py-6 lg:px-6 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  <span className="lg:hidden block font-bold uppercase tracking-wider text-neutral-900 text-[11px] mb-1">
                     Engineering &amp; Integration Scope:
                   </span>
-                  <p className="text-neutral-600 leading-relaxed">{tier.engineeringScope}</p>
+                  <p className="font-normal">{tier.engineeringScope}</p>
                 </div>
 
-                <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200/70 text-xs">
-                  <span className="block font-bold uppercase tracking-wider text-neutral-900 text-[11px] mb-0.5">
-                    Cost &amp; Operating Profile:
-                  </span>
-                  <p className="text-neutral-600 leading-relaxed">{tier.costProfile}</p>
+                {/* Col 4: Cost & Operating Profile */}
+                <div className="px-6 pt-2 pb-6 lg:py-6 lg:px-6 text-xs sm:text-sm text-neutral-600 leading-relaxed lg:bg-neutral-50/40">
+                  <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200/70 lg:p-0 lg:rounded-none lg:bg-transparent lg:border-0">
+                    <span className="lg:hidden block font-bold uppercase tracking-wider text-neutral-900 text-[11px] mb-1">
+                      Cost &amp; Operating Profile:
+                    </span>
+                    <span>{tier.costProfile}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
