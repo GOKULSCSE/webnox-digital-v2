@@ -80,7 +80,7 @@ const INDUSTRY_SECTORS: IndustrySector[] = [
       "Add AI copilots, natural-language search, onboarding assistance and workflow automation to existing software platforms.",
     category: "SaaS & Technology",
     icon: Cpu,
-    image: "/images/industries/technology.jpg",
+    image: "/images/industries/technology.webp",
   },
 ];
 

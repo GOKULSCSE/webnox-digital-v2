@@ -11,32 +11,32 @@ interface AwardBadge {
 
 const AWARD_BADGES: AwardBadge[] = [
   {
-    src: "/images/Award 1.png",
+    src: "/images/Award 1.webp",
     alt: "SoftwareSuggest Top Software Company 2026",
     platform: "SoftwareSuggest",
   },
   {
-    src: "/images/Award 2.png",
+    src: "/images/Award 2.webp",
     alt: "AppFutura Top App Development Company in India 2023",
     platform: "AppFutura",
   },
   {
-    src: "/images/Award 3.png",
+    src: "/images/Award 3.webp",
     alt: "Capterra Best Ease of Use 2023",
     platform: "Capterra",
   },
   {
-    src: "/images/Award 4.png",
+    src: "/images/Award 4.webp",
     alt: "GoodFirms Top 50 Enterprise Products Best Software Awards 2023",
     platform: "GoodFirms",
   },
   {
-    src: "/images/Award 5.png",
+    src: "/images/Award 5.webp",
     alt: "ITFirms Top Software Development Company 2023",
     platform: "ITFirms",
   },
   {
-    src: "/images/Award 6.png",
+    src: "/images/Award 6.webp",
     alt: "DesignRush Top Web Design Agency 2023",
     platform: "DesignRush",
   },

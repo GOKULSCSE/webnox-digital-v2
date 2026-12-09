@@ -30,7 +30,7 @@ const INDUSTRY_SECTORS: IndustrySector[] = [
       "AI-powered lead qualification, customer insights, and campaign automation help sales and marketing teams improve efficiency and engagement.",
     category: "Sales & Marketing",
     icon: TrendingUp,
-    image: "/images/industries/technology.jpg",
+    image: "/images/industries/technology.webp",
   },
   {
     id: 2,

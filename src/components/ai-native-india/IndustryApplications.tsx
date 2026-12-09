@@ -68,7 +68,7 @@ const CARD_SWAP_SECTORS = [
     content:
       "AI Telecom Applications: Develop software for customer service, troubleshooting and service management.",
     icon: Radio,
-    image: "/images/industries/technology.jpg",
+    image: "/images/industries/technology.webp",
   },
 ];
 

@@ -1,8 +1,8 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas } from "@react-three/fiber";
 import { Environment, ContactShadows, PerspectiveCamera } from "@react-three/drei";
-import { Suspense, useRef, useEffect } from "react";
+import { Suspense, useRef, useEffect, useState } from "react";
 import { Monitor } from "./Monitor";
 import * as THREE from "three";
 
@@ -30,13 +30,28 @@ function SceneReady({
   return null;
 }
 
-
-
 export default function Scene({ monitorRef, cameraRef, onReady }: SceneProps) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+      },
+      { rootMargin: "200px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="w-full h-full absolute inset-0 pointer-events-none z-10">
+    <div ref={wrapperRef} className="w-full h-full absolute inset-0 pointer-events-none z-10">
       <Canvas
         shadows
+        frameloop={inView ? "always" : "never"}
         gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping }}
         dpr={[1, 2]}
         // The parent is CSS-scaled by GSAP. By default R3F measures with getBoundingClientRect

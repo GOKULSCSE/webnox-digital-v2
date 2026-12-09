@@ -29,7 +29,7 @@ const INTEGRATION_CAROUSEL_FEATURES: FeatureItem[] = [
     id: "gen-ai-integration",
     label: "1. Generative AI Integration",
     lucideIcon: <Sparkles className="w-4 h-4" />,
-    image: "/images/services/generative-ai.jpg",
+    image: "/images/services/generative-ai.webp",
     description:
       "Integrate generative AI models into business applications to support content creation, information processing and intelligent interactions. We connect these capabilities with existing software to improve how businesses access and use information.",
     ctaText: "Talk to Our AI Experts",
@@ -39,7 +39,7 @@ const INTEGRATION_CAROUSEL_FEATURES: FeatureItem[] = [
     id: "llm-integration",
     label: "2. LLM Integration Services",
     lucideIcon: <Brain className="w-4 h-4" />,
-    image: "/images/services/rag-development.jpg",
+    image: "/images/services/rag-development.webp",
     description:
       "Connect large language models (LLMs) with business applications, internal databases and software platforms. Our LLM integration enables text processing, conversational interfaces, document analysis and knowledge retrieval.",
     ctaText: "Talk to Our AI Experts",
@@ -49,7 +49,7 @@ const INTEGRATION_CAROUSEL_FEATURES: FeatureItem[] = [
     id: "api-integration",
     label: "3. AI API Integration",
     lucideIcon: <Network className="w-4 h-4" />,
-    image: "/images/services/integration.jpg",
+    image: "/images/services/integration.webp",
     description:
       "Connect AI models and services with existing applications through secure API-based integrations. This enables smooth data exchange between AI capabilities and business software while extending application functionality.",
     ctaText: "Talk to Our AI Experts",
@@ -59,7 +59,7 @@ const INTEGRATION_CAROUSEL_FEATURES: FeatureItem[] = [
     id: "app-integration",
     label: "4. AI Application Integration",
     lucideIcon: <AppWindow className="w-4 h-4" />,
-    image: "/images/services/custom-llm.jpg",
+    image: "/images/services/custom-llm.webp",
     description:
       "Integrate intelligent AI features into existing software applications without replacing the entire technology infrastructure. We help businesses extend application capabilities through intelligent interfaces, data processing and AI-powered workflows.",
     ctaText: "Talk to Our AI Experts",
@@ -69,7 +69,7 @@ const INTEGRATION_CAROUSEL_FEATURES: FeatureItem[] = [
     id: "agent-integration",
     label: "5. AI Agent Integration",
     lucideIcon: <Bot className="w-4 h-4" />,
-    image: "/images/services/ai-agent-workflows.jpg",
+    image: "/images/services/ai-agent-workflows.webp",
     description:
       "Connect AI agents with business applications, data sources and operational workflows to support intelligent task execution. This enables AI agents to interact with existing systems while maintaining appropriate access controls and human oversight.",
     ctaText: "Talk to Our AI Experts",
@@ -79,7 +79,7 @@ const INTEGRATION_CAROUSEL_FEATURES: FeatureItem[] = [
     id: "enterprise-integration",
     label: "6. Enterprise AI Integration",
     lucideIcon: <Building2 className="w-4 h-4" />,
-    image: "/images/services/analytics.jpg",
+    image: "/images/services/analytics.webp",
     description:
       "Integrate AI capabilities with enterprise applications, internal systems and business data environments. Our enterprise AI integration approach supports system connectivity, information exchange and scalable business operations.",
     ctaText: "Talk to Our AI Experts",

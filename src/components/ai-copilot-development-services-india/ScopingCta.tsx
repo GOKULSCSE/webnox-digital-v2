@@ -1,10 +1,12 @@
 "use client";
 
+
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, CalendarCheck } from "lucide-react";
-import PatternWaves from "@/components/PatternWaves";
+const PatternWaves = dynamic(() => import("@/components/PatternWaves"), { ssr: false });
 
 export default function ScopingCta() {
   return (
@@ -85,7 +87,7 @@ export default function ScopingCta() {
             <div className="lg:col-span-4 flex justify-center">
               <div className="relative h-56 w-56 sm:h-64 sm:w-64">
                 <Image
-                  src="/images/startyouraiproject.png"
+                  src="/images/startyouraiproject.webp"
                   alt="Start Your Enterprise AI Copilot Project in India"
                   fill
                   sizes="256px"

@@ -1,8 +1,12 @@
 "use client";
 
-import React from "react";
-import FolderFloat from "@/components/ui/FolderFloat";
+import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import MobileTechStack, { MobileTechCategory } from "@/components/ui/MobileTechStack";
+
+const FolderFloat = dynamic(() => import("@/components/ui/FolderFloat"), {
+  ssr: false,
+});
 
 interface TechCategory extends MobileTechCategory {
   title: string;
@@ -75,6 +79,16 @@ const TECH_CATEGORIES: TechCategory[] = [
 ];
 
 export default function TechStack() {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
   return (
     <section className="relative w-full py-14 sm:py-20 lg:py-28 bg-[#fcf8f2] border-t border-b border-neutral-200/80 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
@@ -100,8 +114,8 @@ export default function TechStack() {
         />
 
         {/* Desktop 6 Technology Categories Grid with FolderFloat (visible on md and up) */}
-        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 lg:gap-x-10 gap-y-24 sm:gap-y-32 pt-16 sm:pt-24 pb-8 sm:pb-12">
-          {TECH_CATEGORIES.map((cat, idx) => (
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 lg:gap-x-10 gap-y-24 sm:gap-y-32 pt-16 sm:pt-24 pb-8 sm:pb-12 min-h-[420px]">
+          {isDesktop && TECH_CATEGORIES.map((cat, idx) => (
             <div
               key={idx}
               className="relative flex flex-col items-center justify-end group z-10 hover:z-30 transition-[z-index]"

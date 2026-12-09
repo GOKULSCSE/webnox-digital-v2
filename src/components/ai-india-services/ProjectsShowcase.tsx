@@ -83,7 +83,7 @@ const PROJECTS_DATA: ProjectItem[] = [
     ],
     ctaText: "View Project",
     ctaLink: "#contact",
-    image: "/images/projects/bull-machine.jpg",
+    image: "/images/projects/bull-machine.webp",
     mockup: {
       badge: "BULL MACHINE",
       appName: "Procurement AI",

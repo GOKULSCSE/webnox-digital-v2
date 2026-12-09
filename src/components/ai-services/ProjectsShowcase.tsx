@@ -51,7 +51,7 @@ const PROJECTS_DATA: ProjectItem[] = [
       "An AI-native procurement workflow that automates purchase-order processes, vendor communication, stock monitoring and follow-ups to reduce manual coordination.",
     ctaText: "View Project",
     ctaLink: "#contact",
-    image: "/images/projects/bull-machine.jpg",
+    image: "/images/projects/bull-machine.webp",
     mockup: {
       badge: "BULL MACHINE",
       appName: "Procurement AI",
@@ -266,7 +266,7 @@ const PROJECTS_DATA: ProjectItem[] = [
       "A self-drive car rental application that simplifies vehicle selection, location-based bookings, pickup and drop-off scheduling, and customer support.",
     ctaText: "View Project",
     ctaLink: "#contact",
-    image: "/images/projects/onroadz.jpg",
+    image: "/images/projects/onroadz.webp",
     mockup: {
       badge: "ONROADZ",
       appName: "Self-Drive Rental",
@@ -660,7 +660,7 @@ export default function ProjectsShowcase() {
                       </div>
 
                       <img
-                        src="/images/Transparent Landscape Tablet Mockup.png"
+                        src="/images/Transparent Landscape Tablet Mockup.webp"
                         alt="Tablet Mockup Frame"
                         className="absolute inset-0 w-full h-full object-fill pointer-events-none z-10 select-none"
                         draggable={false}

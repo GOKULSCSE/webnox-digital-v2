@@ -6,12 +6,12 @@ import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck, IndianRupee, Cpu, CalendarCheck } from "lucide-react";
 
 const AWARD_BADGES = [
-  { src: "/images/Award 1.png", alt: "Top AI Development Company Recognition" },
-  { src: "/images/Award 2.png", alt: "Enterprise Software Engineering Award" },
-  { src: "/images/Award 3.png", alt: "Top Rated B2B Tech Partner" },
-  { src: "/images/Award 4.png", alt: "AI & Automation Excellence Award" },
-  { src: "/images/Award 5.png", alt: "India Enterprise Digital Transformation" },
-  { src: "/images/Award 6.png", alt: "Client Choice Technology Partner" },
+  { src: "/images/Award 1.webp", alt: "Top AI Development Company Recognition" },
+  { src: "/images/Award 2.webp", alt: "Enterprise Software Engineering Award" },
+  { src: "/images/Award 3.webp", alt: "Top Rated B2B Tech Partner" },
+  { src: "/images/Award 4.webp", alt: "AI & Automation Excellence Award" },
+  { src: "/images/Award 5.webp", alt: "India Enterprise Digital Transformation" },
+  { src: "/images/Award 6.webp", alt: "Client Choice Technology Partner" },
 ];
 
 export default function Hero() {

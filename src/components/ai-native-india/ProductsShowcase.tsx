@@ -17,7 +17,7 @@ const SLIDER_PRODUCTS: ProductSliderItem[] = [
     title: "Bull Machine – AI-Powered Procurement and Inventory Automation",
     description:
       "Bull Machine uses AI-native workflows to simplify procurement and inventory operations. It automates purchase-order processes, vendor communication, stock monitoring and follow-up activities.",
-    image: "/images/projects/bull-machine.jpg",
+    image: "/images/projects/bull-machine.webp",
   },
   {
     id: "02",
@@ -61,7 +61,7 @@ const OUTCOME_PRODUCTS = [
       "Improved stock visibility",
       "Reduced manual coordination",
     ],
-    image: "/images/projects/bull-machine.jpg",
+    image: "/images/projects/bull-machine.webp",
   },
   {
     title: "SEO Copilot – AI-Powered SEO Workflow Automation",
@@ -416,7 +416,7 @@ export default function ProductsShowcase() {
                       </div>
 
                       <img
-                        src="/images/Transparent Landscape Tablet Mockup.png"
+                        src="/images/Transparent Landscape Tablet Mockup.webp"
                         alt="Tablet Mockup Frame"
                         className="absolute inset-0 w-full h-full object-fill pointer-events-none z-10 select-none"
                         draggable={false}

@@ -139,6 +139,10 @@ export default function Hero() {
               <img
                 src="/images/cybersecurity_technology_assurance.svg"
                 alt="Webnox AI Development Architecture"
+                width={1426}
+                height={1103}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-auto object-contain transition-transform duration-700 hover:scale-[1.03]"
                 draggable={false}
               />

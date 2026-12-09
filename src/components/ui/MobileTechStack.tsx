@@ -1,7 +1,9 @@
 "use client";
 
+
+import dynamic from "next/dynamic";
 import React, { useState, useRef, useEffect } from "react";
-import FolderFloat from "@/components/ui/FolderFloat";
+const FolderFloat = dynamic(() => import("@/components/ui/FolderFloat"), { ssr: false });
 import { cn } from "@/lib/utils";
 
 export interface MobileTechCategory {

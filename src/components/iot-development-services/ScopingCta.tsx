@@ -1,9 +1,11 @@
 "use client";
 
+
+import dynamic from "next/dynamic";
 import React from "react";
 import Image from "next/image";
 import { Sparkles, ArrowUpRight } from "lucide-react";
-import PatternWaves from "@/components/PatternWaves";
+const PatternWaves = dynamic(() => import("@/components/PatternWaves"), { ssr: false });
 
 export default function ScopingCta() {
   return (
@@ -112,7 +114,7 @@ export default function ScopingCta() {
                 />
               </div>
               <Image
-                src="/images/startyouraiproject.png"
+                src="/images/startyouraiproject.webp"
                 alt="Build Smart Connected Systems with IoT Development Services"
                 width={800}
                 height={533}

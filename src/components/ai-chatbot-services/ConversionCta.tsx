@@ -1,10 +1,12 @@
 "use client";
 
+
+import dynamic from "next/dynamic";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import PatternWaves from "@/components/PatternWaves";
+const PatternWaves = dynamic(() => import("@/components/PatternWaves"), { ssr: false });
 
 function HalftoneDotBand({
   className = "",
@@ -176,7 +178,7 @@ export default function ConversionCta() {
               />
 
               <Image
-                src="/images/startyouraiproject.png"
+                src="/images/startyouraiproject.webp"
                 alt="Webnox AI Chatbot Development Partner"
                 width={800}
                 height={533}

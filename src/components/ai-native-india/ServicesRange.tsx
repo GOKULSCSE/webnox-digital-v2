@@ -36,7 +36,7 @@ const CAROUSEL_SERVICES: FeatureItem[] = [
     id: "ai-consultation",
     label: "AI Consultation",
     lucideIcon: <Compass className="w-4 h-4" />,
-    image: "/images/services/custom-llm.jpg",
+    image: "/images/services/custom-llm.webp",
     description:
       "Our AI consultation services help businesses identify where artificial intelligence can improve operations and product performance. We assess business requirements, evaluate suitable technologies and create an implementation roadmap to guide AI adoption.",
     ctaText: "Talk to Our AI Experts",
@@ -46,7 +46,7 @@ const CAROUSEL_SERVICES: FeatureItem[] = [
     id: "custom-ai-dev",
     label: "Custom AI Development",
     lucideIcon: <Code2 className="w-4 h-4" />,
-    image: "/images/services/generative-ai.jpg",
+    image: "/images/services/generative-ai.webp",
     description:
       "As a custom AI development company in India, we build software solutions around specific business needs and product goals. Our services include AI models, intelligent workflows, data processing and application development to solve practical business challenges.",
     ctaText: "Talk to Our AI Experts",
@@ -56,7 +56,7 @@ const CAROUSEL_SERVICES: FeatureItem[] = [
     id: "ai-software-dev",
     label: "AI Software Development",
     lucideIcon: <Layers className="w-4 h-4" />,
-    image: "/images/services/ai-agent-workflows.jpg",
+    image: "/images/services/ai-agent-workflows.webp",
     description:
       "Our AI software development services combine application engineering with artificial intelligence to create intelligent digital products. We develop AI powered business applications, enterprise platforms and SaaS solutions that automate tasks and improve everyday operations.",
     ctaText: "Talk to Our AI Experts",
@@ -66,7 +66,7 @@ const CAROUSEL_SERVICES: FeatureItem[] = [
     id: "ai-app-dev",
     label: "AI Application Development",
     lucideIcon: <Cpu className="w-4 h-4" />,
-    image: "/images/services/rag-development.jpg",
+    image: "/images/services/rag-development.webp",
     description:
       "As an AI app development company in India, we build intelligent web and mobile applications for business and customer needs. Our solutions include AI powered search, recommendations, document processing, content generation and conversational features.",
     ctaText: "Talk to Our AI Experts",
@@ -76,7 +76,7 @@ const CAROUSEL_SERVICES: FeatureItem[] = [
     id: "ai-agent-dev",
     label: "AI Agent Development",
     lucideIcon: <Bot className="w-4 h-4" />,
-    image: "/images/services/integration.jpg",
+    image: "/images/services/integration.webp",
     description:
       "Our AI agent development services create intelligent agents that understand instructions, access connected tools and perform defined tasks. We build customer support agents, sales agents and enterprise agents that automate workflows while supporting human oversight.",
     ctaText: "Talk to Our AI Experts",
@@ -86,7 +86,7 @@ const CAROUSEL_SERVICES: FeatureItem[] = [
     id: "generative-ai-dev",
     label: "Generative AI Development",
     lucideIcon: <Sparkles className="w-4 h-4" />,
-    image: "/images/services/analytics.jpg",
+    image: "/images/services/analytics.webp",
     description:
       "Our Generative AI development services help businesses create applications that generate, summarise and process information. We develop AI assistants, content generation tools, document intelligence systems and conversational applications using suitable AI models.",
     ctaText: "Talk to Our AI Experts",

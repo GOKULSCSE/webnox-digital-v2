@@ -18,7 +18,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
     label: "Custom AI Chatbot Development",
     category: "Tailored Workflows",
     lucideIcon: <Bot className="w-4 h-4" />,
-    image: "/images/services/chatbot-custom.jpg",
+    image: "/images/services/chatbot-custom.webp",
     description:
       "We build custom AI chatbots designed specifically for your daily business workflows and customer needs. Your bot handles repetitive customer inquiries, qualifies new sales leads, and completes real tasks without manual staff effort.",
     ctaText: "Build Your AI Chatbot",
@@ -29,7 +29,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
     label: "Generative AI Chatbot Development",
     category: "Brand Voice & Context",
     lucideIcon: <Sparkles className="w-4 h-4" />,
-    image: "/images/services/generative-ai.jpg",
+    image: "/images/services/generative-ai.webp",
     description:
       "Our Generative AI chatbots hold natural, human-like conversations that maintain context across long chats. They understand detailed customer questions, follow your brand tone, and deliver helpful replies without confusing generic answers.",
     ctaText: "Build Your AI Chatbot",
@@ -40,7 +40,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
     label: "LLM Chatbot Development Services",
     category: "Smart Model Routing",
     lucideIcon: <Cpu className="w-4 h-4" />,
-    image: "/images/services/custom-llm.jpg",
+    image: "/images/services/custom-llm.webp",
     description:
       "We build intelligent chatbots powered by leading LLMs like GPT-4o, Claude, and open-source Llama models. Our smart routing balances high response accuracy with fast speeds, keeping your ongoing monthly running costs low.",
     ctaText: "Talk to Our AI Experts",
@@ -51,7 +51,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
     label: "RAG Chatbot Development Solutions",
     category: "Verified Citations",
     lucideIcon: <Database className="w-4 h-4" />,
-    image: "/images/services/rag-development.jpg",
+    image: "/images/services/rag-development.webp",
     description:
       "We link your chatbot directly to your company files, product catalogs, and private internal databases. Instead of guessing, your bot searches your approved documents first and delivers verified answers with clear reference citations.",
     ctaText: "Talk to Our AI Experts",
@@ -62,7 +62,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
     label: "AI Chatbot Integration Services",
     category: "CRM & WhatsApp API",
     lucideIcon: <Network className="w-4 h-4" />,
-    image: "/images/services/integration.jpg",
+    image: "/images/services/integration.webp",
     description:
       "We integrate conversational AI directly into your website, official WhatsApp Business API, and daily business tools. Your bot connects smoothly with CRMs like Zoho, LeadSquared, or Salesforce to automate daily customer support tasks.",
     ctaText: "Talk to Our AI Experts",
@@ -73,7 +73,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
     label: "Enterprise AI Chatbot Development",
     category: "DPDP Act Compliant",
     lucideIcon: <ShieldCheck className="w-4 h-4" />,
-    image: "/images/services/deployment.jpg",
+    image: "/images/services/deployment.webp",
     description:
       "We develop secure enterprise chatbots built for high traffic, multi-team access, and strict data privacy. Every solution includes role-based access control, private cloud hosting, and full compliance with India's DPDP Act 2023.",
     ctaText: "Schedule an Architecture Call",
@@ -84,7 +84,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
     label: "AI Voice & Multilingual Chatbot Development",
     category: "Indic & Hinglish",
     lucideIcon: <Languages className="w-4 h-4" />,
-    image: "/images/services/ai-agent-workflows.jpg",
+    image: "/images/services/ai-agent-workflows.webp",
     description:
       "We create voice and text chatbots that communicate fluently in English, Hindi, Tamil, Telugu, and Hinglish. This allows you to serve regional audiences across India with effortless, automated voice and chat self-service.",
     ctaText: "Request a Sandbox PoC",
@@ -95,7 +95,7 @@ const CHATBOT_SERVICES_FEATURES: FeatureItem[] = [
     label: "AI Chatbot Maintenance and Support Services",
     category: "Continuous Tuning",
     lucideIcon: <Activity className="w-4 h-4" />,
-    image: "/images/services/chatbot-maintenance.jpg",
+    image: "/images/services/chatbot-maintenance.webp",
     description:
       "We actively monitor your live chatbot after launch to improve response accuracy and track query trends. Our team updates your knowledge base whenever products or policies change, ensuring reliable performance as your business grows.",
     ctaText: "Talk to Our AI Experts",

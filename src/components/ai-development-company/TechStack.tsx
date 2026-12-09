@@ -1,7 +1,11 @@
 "use client";
 
 import React from "react";
-import FolderFloat from "@/components/ui/FolderFloat";
+import dynamic from "next/dynamic";
+
+const FolderFloat = dynamic(() => import("@/components/ui/FolderFloat"), {
+  ssr: false,
+});
 
 interface TechCategory {
   title: string;

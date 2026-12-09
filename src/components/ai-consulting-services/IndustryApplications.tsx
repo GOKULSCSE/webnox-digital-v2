@@ -93,7 +93,7 @@ const INDUSTRY_SECTORS: IndustrySector[] = [
       "In-app product copilot, self-service knowledge base, customer onboarding assistant.",
     category: "SaaS & Tech",
     icon: Cpu,
-    image: "/images/industries/technology.jpg",
+    image: "/images/industries/technology.webp",
   },
 ];
 

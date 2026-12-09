@@ -55,10 +55,12 @@ export default function NotTypicalAgency() {
       <div className="absolute -top-16 inset-x-0 w-full pointer-events-none select-none z-0 overflow-hidden flex justify-center">
         <div className="w-full max-w-[1560px]">
           <img
-            src="/images/hands.png"
+            src="/images/hands.webp"
             alt="Human and AI collaboration"
             className="w-full h-auto object-contain object-top opacity-60 sm:opacity-80"
             draggable={false}
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </div>

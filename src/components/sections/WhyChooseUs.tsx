@@ -37,7 +37,7 @@ const PILLARS_DATA: PillarItem[] = [
       "Rapid feedback loops shortening planning-to-execution timelines",
       "More time focused on core architecture and strategic business logic",
     ],
-    image: "/images/ai-crystal-orb.jpg",
+    image: "/images/ai-crystal-orb.webp",
     icon: <Clock className="w-4 h-4" />,
   },
   {
@@ -53,7 +53,7 @@ const PILLARS_DATA: PillarItem[] = [
       "Unified sprint cycles synchronizing features with market demand",
       "Seamless communication with zero agency handoff friction",
     ],
-    image: "/images/ai-neural-cube.jpg",
+    image: "/images/ai-neural-cube.webp",
     icon: <Users2 className="w-4 h-4" />,
   },
   {
@@ -69,7 +69,7 @@ const PILLARS_DATA: PillarItem[] = [
       "Zero disruption to mission-critical operational stacks",
       "Enterprise security, access controls, and compliance standards",
     ],
-    image: "/images/ai-concept-prism.jpg",
+    image: "/images/ai-concept-prism.webp",
     icon: <Cpu className="w-4 h-4" />,
   },
   {
@@ -85,7 +85,7 @@ const PILLARS_DATA: PillarItem[] = [
       "Rapid resolution of edge cases and engineering hurdles",
       "Elimination of slow vendor management and spec delays",
     ],
-    image: "/images/ai-quantum-stack.jpg",
+    image: "/images/ai-quantum-stack.webp",
     icon: <CodeXml className="w-4 h-4" />,
   },
   {
@@ -101,7 +101,7 @@ const PILLARS_DATA: PillarItem[] = [
       "Shortened release cycles moving products to market in weeks",
       "Scalable cloud-native deployment ready for user scale",
     ],
-    image: "/images/ai-torus-ring.jpg",
+    image: "/images/ai-torus-ring.webp",
     icon: <Rocket className="w-4 h-4" />,
   },
   {
@@ -117,7 +117,7 @@ const PILLARS_DATA: PillarItem[] = [
       "Data-driven product optimization based on live campaign behavior",
       "Cohesive brand, user experience, and conversion funnel design",
     ],
-    image: "/images/ai-growth-core.jpg",
+    image: "/images/ai-growth-core.webp",
     icon: <Share2 className="w-4 h-4" />,
   },
   {
@@ -133,7 +133,7 @@ const PILLARS_DATA: PillarItem[] = [
       "Over 2,570+ satisfied client engagements and 20+ proprietary products",
       "Round-the-clock engineering reliability and dedicated SLA support",
     ],
-    image: "/images/ai-crystal-orb.jpg",
+    image: "/images/ai-crystal-orb.webp",
     icon: <Globe2 className="w-4 h-4" />,
   },
 ];
@@ -316,6 +316,8 @@ export default function WhyChooseUs() {
                 alt={activeItem.title}
                 className="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-105"
                 draggable={false}
+                loading="lazy"
+                decoding="async"
               />
 
               {/* Soft overlay gradient on image edges */}

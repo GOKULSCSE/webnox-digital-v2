@@ -24,7 +24,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
     label: " Custom AI Development",
     category: "Tailored AI Engineering",
     lucideIcon: <Brain className="w-4 h-4" />,
-    image: "/images/services/custom-llm.jpg",
+    image: "/images/services/custom-llm.webp",
     description:
       "Our custom AI development services help businesses build artificial intelligence solutions around their specific processes, data and operational needs. We develop AI-powered features that integrate with existing systems and support practical business objectives.",
     capabilities: [
@@ -41,7 +41,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
     label: "AI Software Development",
     category: "Intelligent Software & SaaS",
     lucideIcon: <Code2 className="w-4 h-4" />,
-    image: "/images/services/generative-ai.jpg",
+    image: "/images/services/generative-ai.webp",
     description:
       "As an AI software development company in India, Webnox Digital builds intelligent software, SaaS platforms and business applications. We integrate AI capabilities into your software to simplify tasks, improve information access and support everyday business operations.",
     capabilities: [
@@ -58,7 +58,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
     label: "Generative AI Development",
     category: "Content & Knowledge Synthesis",
     lucideIcon: <Sparkles className="w-4 h-4" />,
-    image: "/images/services/fine-tuning.jpg",
+    image: "/images/services/fine-tuning.webp",
     description:
       "Our generative AI development services help businesses create content, summarize documents and extract insights using generative AI models. We develop applications that connect AI capabilities with relevant business information to support content creation and knowledge-based tasks.",
     capabilities: [
@@ -75,7 +75,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
     label: "AI Agent Development",
     category: "Autonomous Multi-Step Agents",
     lucideIcon: <Bot className="w-4 h-4" />,
-    image: "/images/services/ai-agent-workflows.jpg",
+    image: "/images/services/ai-agent-workflows.webp",
     description:
       "As an AI agent development company in India, we build AI agents that retrieve information, use connected tools, and perform multi-step tasks. With defined permissions and approval controls, these agents can support business workflows across databases, CRM platforms and other applications.",
     capabilities: [
@@ -92,7 +92,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
     label: "AI Application Development",
     category: "Web & Mobile AI Apps",
     lucideIcon: <Smartphone className="w-4 h-4" />,
-    image: "/images/services/rag-development.jpg",
+    image: "/images/services/rag-development.webp",
     description:
       "Our AI application development services in India help businesses create intelligent web and mobile applications. We integrate features such as conversational interfaces, smart search and contextual recommendations to make digital products more useful and responsive to user needs.",
     capabilities: [
@@ -109,7 +109,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
     label: "LLM Application Development",
     category: "LLM & Fine-Tuning Services",
     lucideIcon: <Cpu className="w-4 h-4" />,
-    image: "/images/services/custom-llm.jpg",
+    image: "/images/services/custom-llm.webp",
     description:
       "Our LLM application development services help businesses use large language models for document analysis, information retrieval and natural-language interactions. We also offer LLM fine-tuning services in India where adapting a model to specific tasks and domain requirements is appropriate.",
     capabilities: [
@@ -126,7 +126,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
     label: "Custom RAG Development",
     category: "Vector Retrieval & Knowledge",
     lucideIcon: <Database className="w-4 h-4" />,
-    image: "/images/services/rag-development.jpg",
+    image: "/images/services/rag-development.webp",
     description:
       "As a custom RAG development company in India, Webnox Digital connects AI models with approved business documents and data sources. Our RAG solutions help employees find relevant information and receive answers grounded in retrieved content, with source references where supported.",
     capabilities: [
@@ -143,7 +143,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
     label: "AI Integration Services",
     category: "CRM, ERP & API Connectors",
     lucideIcon: <Layers className="w-4 h-4" />,
-    image: "/images/services/integration.jpg",
+    image: "/images/services/integration.webp",
     description:
       "Our AI integration services in India connect AI models and intelligent workflows with existing CRM, ERP, websites and business applications. This approach helps businesses introduce new AI capabilities while retaining their existing technology wherever practical.",
     capabilities: [
@@ -160,7 +160,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
     label: "AI Automation Solutions",
     category: "Workflow & Rules Automation",
     lucideIcon: <Workflow className="w-4 h-4" />,
-    image: "/images/services/deployment.jpg",
+    image: "/images/services/deployment.webp",
     description:
       "Our AI automation services in India combine artificial intelligence with business rules to streamline repetitive tasks. From invoice data extraction to support-ticket classification, we develop workflows that reduce manual processing and support consistent operational procedures.",
     capabilities: [
@@ -177,7 +177,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
     label: "Machine Learning and Predictive Analytics",
     category: "Predictive Intelligence",
     lucideIcon: <TrendingUp className="w-4 h-4" />,
-    image: "/images/services/custom-llm.jpg",
+    image: "/images/services/custom-llm.webp",
     description:
       "Our machine learning development services help businesses identify patterns in historical data and improve forecasting. Through predictive analytics and AI/ML consulting services in India, we support use cases such as demand planning, customer churn analysis, and anomaly detection.",
     capabilities: [
@@ -194,7 +194,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
     label: "Enterprise AI Copilot Development",
     category: "Contextual Employee Assistance",
     lucideIcon: <Glasses className="w-4 h-4" />,
-    image: "/images/services/generative-ai.jpg",
+    image: "/images/services/generative-ai.webp",
     description:
       "Our enterprise AI copilot development services help employees access business information and complete tasks within their existing software. AI copilots can support record retrieval, response drafting, and contextual assistance through approved data sources and application integrations.",
     capabilities: [
@@ -211,7 +211,7 @@ export const AI_INDIA_SERVICES_FEATURES: FeatureItem[] = [
     label: "AI Voice Application Development",
     category: "Conversational Voice Agents",
     lucideIcon: <Mic className="w-4 h-4" />,
-    image: "/images/services/ai-agent-workflows.jpg",
+    image: "/images/services/ai-agent-workflows.webp",
     description:
       "As an AI voice agent development company in India, Webnox Digital builds voice applications for customer enquiries, lead qualification, appointment requests and routine support. These solutions can connect with business systems and transfer complex requests to human representatives when needed.",
     capabilities: [

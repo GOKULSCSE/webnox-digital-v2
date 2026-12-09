@@ -1,9 +1,13 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Sparkles, ArrowUpRight } from "lucide-react";
-import PatternWaves from "@/components/PatternWaves";
+
+const PatternWaves = dynamic(() => import("@/components/PatternWaves"), {
+  ssr: false,
+});
 
 /**
  * Halftone Dot Matrix Band
@@ -187,17 +191,17 @@ export default function ConversionCta() {
               />
 
               <Image
-                src="/images/startyouraiproject.png"
+                src="/images/startyouraiproject.webp"
                 alt="Webnox AI-Native Partner"
                 width={800}
                 height={533}
+                loading="lazy"
                 style={{
                   clipPath: "polygon(-10% -10%, 110% -10%, 110% 71.5%, -10% 98.4%)",
                   WebkitClipPath: "polygon(-10% -10%, 110% -10%, 110% 71.5%, -10% 98.4%)",
                   transformOrigin: "50% 84.95%",
                 }}
                 className="relative z-10 w-full h-auto object-contain scale-145 sm:scale-155 lg:scale-170 xl:scale-185 2xl:scale-195 transform transition-transform duration-500 hover:brightness-110"
-                priority
               />
             </div>
           </div>

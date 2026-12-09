@@ -93,7 +93,7 @@ const INDUSTRY_SECTORS: IndustrySector[] = [
       "Contract review assistance, legal document summarization and internal knowledge search.",
     category: "Legal",
     icon: Scale,
-    image: "/images/industries/technology.jpg",
+    image: "/images/industries/technology.webp",
   },
 ];
 

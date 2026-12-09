@@ -57,9 +57,11 @@ export default function LetsGrowTogether() {
         }}
       >
         <img
-          src="/images/grow-office.jpg"
+          src="/images/grow-office.webp"
           alt="Office collaboration at sunset"
           className="w-full h-full object-cover brightness-95"
+          loading="lazy"
+          decoding="async"
         />
       </div>
 
@@ -75,9 +77,11 @@ export default function LetsGrowTogether() {
         }}
       >
         <img
-          src="/images/grow-crowd.jpg"
+          src="/images/grow-crowd.webp"
           alt="Business leaders networking"
           className="w-full h-full object-cover brightness-90"
+          loading="lazy"
+          decoding="async"
         />
       </div>
 
@@ -147,10 +151,12 @@ export default function LetsGrowTogether() {
         }}
       >
         <img
-          src="/images/hh.png"
+          src="/images/hh.webp"
           alt="Human hand"
           className="w-full h-auto object-contain drop-shadow-[0_20px_45px_rgba(0,0,0,0.7)]"
           draggable={false}
+          loading="lazy"
+          decoding="async"
         />
       </div>
 
@@ -171,10 +177,12 @@ export default function LetsGrowTogether() {
         }}
       >
         <img
-          src="/images/rh.png"
+          src="/images/rh.webp"
           alt="Robotic hand"
           className="w-full h-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
           draggable={false}
+          loading="lazy"
+          decoding="async"
         />
       </div>
     </section>

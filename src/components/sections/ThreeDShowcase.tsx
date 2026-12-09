@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Scene from "../3d/Scene";
-import * as THREE from "three";
+import type * as THREE from "three";
+
+const Scene = dynamic(() => import("../3d/Scene"), { ssr: false });
 
 gsap.registerPlugin(ScrollTrigger);
 

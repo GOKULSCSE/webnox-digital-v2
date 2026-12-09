@@ -185,8 +185,11 @@ export default function Solutions() {
     window.addEventListener("resize", computeWidth);
 
     const speed = 0.65; // Smooth slow scroll
+    let isVisible = false;
 
     const tick = () => {
+      animFrameRef.current = null;
+      if (!isVisible) return;
       if (!isHoveredRef.current && !isDraggingRef.current && singleWidthRef.current > 0) {
         posRef.current += speed;
 
@@ -201,9 +204,22 @@ export default function Solutions() {
       animFrameRef.current = requestAnimationFrame(tick);
     };
 
-    animFrameRef.current = requestAnimationFrame(tick);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && animFrameRef.current === null) {
+          animFrameRef.current = requestAnimationFrame(tick);
+        } else if (!isVisible && animFrameRef.current !== null) {
+          cancelAnimationFrame(animFrameRef.current);
+          animFrameRef.current = null;
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+    if (containerRef.current) observer.observe(containerRef.current);
 
     return () => {
+      observer.disconnect();
       window.removeEventListener("resize", computeWidth);
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
     };

@@ -59,42 +59,92 @@ const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export default function AiDevelopmentProcess() {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const bottomFadeRef = useRef<HTMLDivElement>(null);
+  const tabletRef = useRef<HTMLDivElement>(null);
+  const desktopPanelRef = useRef<HTMLDivElement>(null);
+  const mobilePanelRef = useRef<HTMLDivElement>(null);
+  const activeIndexRef = useRef(0);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     let raf = 0;
+    let isVisible = false;
+
+    const applyProgress = (progress: number) => {
+      const expand = ease(clamp(progress / 0.22));
+      const stepProgress = clamp((progress - 0.22) / 0.78);
+      const nextIndex = Math.min(
+        PROCESS_STEPS.length - 1,
+        Math.floor(stepProgress * PROCESS_STEPS.length)
+      );
+
+      if (nextIndex !== activeIndexRef.current) {
+        activeIndexRef.current = nextIndex;
+        setActiveIndex(nextIndex);
+      }
+
+      const inset = 1 - expand;
+      const radius = 44 * inset;
+
+      if (sectionRef.current) {
+        sectionRef.current.style.paddingInline = `${inset * 14}vw`;
+        sectionRef.current.style.paddingBlock = `${inset * 9}vh`;
+      }
+      if (cardRef.current) {
+        cardRef.current.style.borderRadius = `${radius}px`;
+      }
+      if (bottomFadeRef.current) {
+        bottomFadeRef.current.style.opacity = String(expand);
+      }
+      if (tabletRef.current) {
+        tabletRef.current.style.width = `${82 + (expand - 8) * 1}%`;
+        tabletRef.current.style.left = `${36 * (1 - expand)}%`;
+        tabletRef.current.style.transform = `translate3d(${-50 * (1 - expand)}%, 0, 0)`;
+      }
+      if (desktopPanelRef.current) {
+        desktopPanelRef.current.style.opacity = String(clamp((expand - 0.4) / 0.5));
+        desktopPanelRef.current.style.visibility = expand < 0.4 ? "hidden" : "visible";
+      }
+      if (mobilePanelRef.current) {
+        mobilePanelRef.current.style.opacity = String(expand);
+      }
+    };
+
     const update = () => {
       raf = 0;
       const el = wrapRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const total = el.offsetHeight - window.innerHeight;
-      setProgress(clamp(-rect.top / Math.max(total, 1)));
+      applyProgress(clamp(-rect.top / Math.max(total, 1)));
     };
+
     const onScroll = () => {
+      if (!isVisible) return;
       if (!raf) raf = requestAnimationFrame(update);
     };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) update();
+      },
+      { rootMargin: "200px 0px" }
+    );
+    if (wrapRef.current) observer.observe(wrapRef.current);
+
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", update, { passive: true });
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", update);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
-
-  // Phase 1 (0 -> 0.22): enlarge card to full-bleed & move tablet bottom-left
-  const expand = ease(clamp(progress / 0.22));
-  // Phase 2 (0.22 -> 1): cycle through 7 steps
-  const stepProgress = clamp((progress - 0.22) / 0.78);
-  const activeIndex = Math.min(
-    PROCESS_STEPS.length - 1,
-    Math.floor(stepProgress * PROCESS_STEPS.length)
-  );
-
-  const inset = 1 - expand; // 1 = inset card, 0 = full
-  const radius = 44 * inset;
 
   const scrollToContact = () => {
     const contactEl =
@@ -110,15 +160,17 @@ export default function AiDevelopmentProcess() {
       style={{ height: "600vh" }}
     >
       <section
+        ref={sectionRef}
         className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center select-none"
         style={{
-          paddingInline: `${inset * 14}vw`,
-          paddingBlock: `${inset * 9}vh`,
+          paddingInline: "14vw",
+          paddingBlock: "9vh",
         }}
       >
         <div
+          ref={cardRef}
           className="relative w-full h-full overflow-hidden bg-[#140803]"
-          style={{ borderRadius: `${radius}px` }}
+          style={{ borderRadius: "44px" }}
         >
           {/* Background image */}
           <div
@@ -135,11 +187,12 @@ export default function AiDevelopmentProcess() {
             }}
           />
           <div
+            ref={bottomFadeRef}
             className="absolute inset-x-0 bottom-0 h-[28%] pointer-events-none"
             style={{
               background:
                 "linear-gradient(180deg, rgba(253,250,246,0) 0%, rgba(253,250,246,0.85) 75%, #fdfaf6 100%)",
-              opacity: expand,
+              opacity: 0,
             }}
           />
 
@@ -159,29 +212,33 @@ export default function AiDevelopmentProcess() {
 
           {/* Tablet - centered initially, moves to bottom-left on scroll */}
           <div
+            ref={tabletRef}
             className="absolute bottom-0 z-10 pointer-events-none"
             style={{
-              width: `${82 + (expand - 8) * 1}%`,
+              width: "74%",
               maxWidth: "none",
-              left: `${36 * (1 - expand)}%`,
-              transform: `translateX(${-50 * (1 - expand)}%)`,
+              left: "36%",
+              transform: "translate3d(-50%, 0, 0)",
               willChange: "transform, left, width",
             }}
           >
             <img
-              src="/images/tab.png"
+              src="/images/tab.webp"
               alt="From Business Requirement to Delivery"
               className="w-full h-auto object-contain object-left-bottom drop-shadow-[0_25px_60px_rgba(0,0,0,0.6)]"
               draggable={false}
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
           {/* Desktop Right Side: Active Step Card + Steps List */}
           <div
+            ref={desktopPanelRef}
             className="absolute right-[4%] lg:right-[6%] top-[54%] -translate-y-1/2 z-20 hidden md:flex flex-col items-end gap-5 max-w-[440px] lg:max-w-[480px]"
             style={{
-              opacity: clamp((expand - 0.4) / 0.5),
-              visibility: expand < 0.4 ? "hidden" : "visible",
+              opacity: 0,
+              visibility: "hidden",
             }}
           >
             {/* Active Step Details Glass Card */}
@@ -252,8 +309,9 @@ export default function AiDevelopmentProcess() {
 
           {/* Mobile Current Step Card */}
           <div
+            ref={mobilePanelRef}
             className="md:hidden absolute bottom-[10%] inset-x-5 z-20 text-center"
-            style={{ opacity: expand }}
+            style={{ opacity: 0 }}
           >
             <div className="bg-black/60 backdrop-blur-md border border-white/20 rounded-2xl p-4 text-white text-left shadow-lg">
               <div className="flex items-center justify-between text-[11px] font-mono text-[#ff8d4d] mb-1">

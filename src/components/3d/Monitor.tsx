@@ -302,9 +302,10 @@ const HeroScreenContent = ({ pxHeight }: { pxHeight: number }) => {
       {/* Orange Field Landscape Background */}
       <div className="absolute bottom-0 left-0 right-0 w-full h-full pointer-events-none z-[2] overflow-hidden" aria-hidden="true">
         <img
-          src="/images/Orange Filed.png"
+          src="/images/Orange Filed.webp"
           alt="Webnox AI Landscape - Orange Field"
           className="w-full h-full object-cover object-bottom pointer-events-none select-none saturate-[1.08] brightness-[1.05]"
+          decoding="async"
         />
       </div>
 

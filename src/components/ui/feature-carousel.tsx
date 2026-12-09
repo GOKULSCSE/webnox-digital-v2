@@ -45,7 +45,7 @@ export const WEBNOX_SERVICES_FEATURES: FeatureItem[] = [
     label: "Custom AI Application Development",
     category: "Full-Stack AI Software",
     lucideIcon: <Cpu className="w-4 h-4" />,
-    image: "/images/services/custom-llm.jpg",
+    image: "/images/services/custom-llm.webp",
     description:
       "Build custom AI applications with business specific features, user interfaces, backend services and data connections. We develop internal tools, customer-facing platforms and AI-enabled software products based on your functional and technical requirements.",
     ctaText: "Talk to Our AI Experts",
@@ -56,7 +56,7 @@ export const WEBNOX_SERVICES_FEATURES: FeatureItem[] = [
     label: "Generative AI Application Development",
     category: "Multimodal & Synthesis",
     lucideIcon: <Sparkles className="w-4 h-4" />,
-    image: "/images/services/generative-ai.jpg",
+    image: "/images/services/generative-ai.webp",
     description:
       "Develop generative AI applications for document analysis, content generation, summarisation and conversational experiences. We connect suitable language or multimodal models with relevant data, output validation and application-level access controls.",
     ctaText: "Talk to Our AI Experts",
@@ -67,7 +67,7 @@ export const WEBNOX_SERVICES_FEATURES: FeatureItem[] = [
     label: "AI Agent Development and Workflow Automation",
     category: "Autonomous Systems",
     lucideIcon: <Bot className="w-4 h-4" />,
-    image: "/images/services/ai-agent-workflows.jpg",
+    image: "/images/services/ai-agent-workflows.webp",
     description:
       "Develop AI agents that retrieve information, use approved tools and perform defined multi-step tasks. We implement workflow orchestration, permission controls and human approval points to help manage automated business operations.",
     ctaText: "Talk to Our AI Experts",
@@ -78,7 +78,7 @@ export const WEBNOX_SERVICES_FEATURES: FeatureItem[] = [
     label: "LLM Application Development",
     category: "RAG & Language Models",
     lucideIcon: <Brain className="w-4 h-4" />,
-    image: "/images/services/rag-development.jpg",
+    image: "/images/services/rag-development.webp",
     description:
       "Integrate large language models into applications for question answering, information extraction and structured outputs. Where appropriate, we use retrieval-augmented generation (RAG) to connect responses with relevant business documents and knowledge sources.",
     ctaText: "Talk to Our AI Experts",
@@ -89,7 +89,7 @@ export const WEBNOX_SERVICES_FEATURES: FeatureItem[] = [
     label: "AI Application Integration Services",
     category: "APIs & Ecosystems",
     lucideIcon: <Network className="w-4 h-4" />,
-    image: "/images/services/integration.jpg",
+    image: "/images/services/integration.webp",
     description:
       "Add AI capabilities to existing web applications, SaaS products and enterprise systems through APIs and data connectors. Integration planning covers authentication, data permissions, system compatibility, error handling and operational requirements.",
     ctaText: "Talk to Our AI Experts",
@@ -100,7 +100,7 @@ export const WEBNOX_SERVICES_FEATURES: FeatureItem[] = [
     label: "AI-Powered Analytics and Decision Support",
     category: "Predictive Intelligence",
     lucideIcon: <TrendingUp className="w-4 h-4" />,
-    image: "/images/services/analytics.jpg",
+    image: "/images/services/analytics.webp",
     description:
       "Develop applications that analyse business data, identify patterns and present useful insights. Depending on the use case, solutions can include forecasting, recommendation systems and natural-language analytics supported by defined evaluation criteria.",
     ctaText: "Talk to Our AI Experts",

@@ -175,10 +175,12 @@ export default function WhyChooseUs() {
           {/* Right Column: AI Crystal Sphere Orb Card */}
           <div className="lg:col-span-3 relative rounded-[28px] sm:rounded-[34px] border border-white/10 overflow-hidden shadow-2xl bg-[#0d0805] min-h-[460px] flex items-center justify-center">
             <img
-              src="/images/ai-crystal-orb.jpg"
+              src="/images/ai-crystal-orb.webp"
               alt="Webnox AI Development Engineering"
               className="w-full h-full object-cover object-center select-none pointer-events-none"
               draggable={false}
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

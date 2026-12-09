@@ -18,11 +18,11 @@ const FAN = [
 ];
 const CARD_SIZES = [200, 300, 340, 300, 200];
 const IMAGES = [
-  { src: "/images/services/20bd32e73df7a0088851915baca229308343d545.png", alt: "SEO Copilot", title: "SEO Copilot", desc: "AI-Native SEO Operating System from Research to Deployment" },
-  { src: "/images/services/3c9f5242ffe941cc07c5c01c35ea3ca9ce43ee6f.png", alt: "Bull Machine", title: "Bull Machine", desc: "AI-Native Procurement & Inventory Autonomous Engine" },
-  { src: "/images/services/5c5109ad77337b400a40d746be9f026f99d6bb32.png", alt: "Rathz AI HRMS", title: "Rathz AI HRMS", desc: "Agentic HR Management & Business Process Automation" },
-  { src: "/images/services/5fb6df87413f2f231bd935e66ec6f9b3d0ae01d3.png", alt: "AI-Native ERP", title: "AI-Native ERP", desc: "Intelligent Workflow Mesh for Operations, CRM & Field Service" },
-  { src: "/images/services/943f6de44b68321b88fc1a40f45f9562c5a6b958.png", alt: "AI Marketing Studio", title: "AI Marketing Studio", desc: "Multi-Agent Content, Search & Growth Campaign Engine" },
+  { src: "/images/services/20bd32e73df7a0088851915baca229308343d545.webp", alt: "SEO Copilot", title: "SEO Copilot", desc: "AI-Native SEO Operating System from Research to Deployment" },
+  { src: "/images/services/3c9f5242ffe941cc07c5c01c35ea3ca9ce43ee6f.webp", alt: "Bull Machine", title: "Bull Machine", desc: "AI-Native Procurement & Inventory Autonomous Engine" },
+  { src: "/images/services/5c5109ad77337b400a40d746be9f026f99d6bb32.webp", alt: "Rathz AI HRMS", title: "Rathz AI HRMS", desc: "Agentic HR Management & Business Process Automation" },
+  { src: "/images/services/5fb6df87413f2f231bd935e66ec6f9b3d0ae01d3.webp", alt: "AI-Native ERP", title: "AI-Native ERP", desc: "Intelligent Workflow Mesh for Operations, CRM & Field Service" },
+  { src: "/images/services/943f6de44b68321b88fc1a40f45f9562c5a6b958.webp", alt: "AI Marketing Studio", title: "AI Marketing Studio", desc: "Multi-Agent Content, Search & Growth Campaign Engine" },
 ];
 
 // 3D orbit layout (elliptical ring that spreads across the whole viewport)
@@ -176,7 +176,11 @@ export default function Services() {
       const depth = Math.max(rawDepth, f);
       const fade = o.p * (1 - c);
       const dimMult = 1 - g * 0.5;
-      slot.style.filter = fade > 0.01 ? `blur(${((1 - depth) * 4 * fade * dimMult).toFixed(2)}px) brightness(${(1 - (1 - depth) * 0.45 * fade * dimMult).toFixed(2)})` : "none";
+      const nextFilter = fade > 0.01 ? `blur(${((1 - depth) * 4 * fade * dimMult).toFixed(2)}px) brightness(${(1 - (1 - depth) * 0.45 * fade * dimMult).toFixed(2)})` : "none";
+      if (slot.dataset.lastFilter !== nextFilter) {
+        slot.dataset.lastFilter = nextFilter;
+        slot.style.filter = nextFilter;
+      }
       slot.style.opacity = String(1 - k);
       
       const fanZ = i === 2 ? 30 : i === 1 || i === 3 ? 20 : 10;
@@ -202,9 +206,24 @@ export default function Services() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Ticker: auto-rotation + inertia while in orbit mode
+  // Ticker: auto-rotation + inertia while in orbit mode (paused when offscreen)
+  const inViewRef = useRef(true);
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+      },
+      { rootMargin: "150px 0px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   useEffect(() => {
     const tick = () => {
+      if (!inViewRef.current) return;
       const o = orb.current;
       if (orbitModeRef.current && o.p > 0.99) {
         if (!o.dragging && focusedRef.current === null && col.current.k < 1) {
@@ -951,6 +970,8 @@ export default function Services() {
                               src={item.src}
                               alt={item.alt}
                               draggable={false}
+                              loading="lazy"
+                              decoding="async"
                               className={`absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-700 ease-in-out ${
                                 idx === sliderProduct ? "opacity-100" : "opacity-0"
                               }`}
@@ -958,7 +979,7 @@ export default function Services() {
                           ))}
                         </div>
                       ) : (
-                        <img src={img.src} alt={img.alt} draggable={false} className="w-full h-full object-cover pointer-events-none" />
+                        <img src={img.src} alt={img.alt} draggable={false} loading="lazy" decoding="async" className="w-full h-full object-cover pointer-events-none" />
                       )}
                     </div>
                   </div>

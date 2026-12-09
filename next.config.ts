@@ -4,6 +4,23 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
+    ],
+  },
+  experimental: {
+    optimizePackageImports: [
+      "@hugeicons/core-free-icons",
+      "@react-three/drei",
+      "motion",
+      "gsap",
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {

@@ -1,7 +1,9 @@
 "use client";
 
+
+import dynamic from "next/dynamic";
 import React from "react";
-import FolderFloat from "@/components/ui/FolderFloat";
+const FolderFloat = dynamic(() => import("@/components/ui/FolderFloat"), { ssr: false });
 import MobileTechStack, { MobileTechCategory } from "@/components/ui/MobileTechStack";
 import { CheckCircle2 } from "lucide-react";
 

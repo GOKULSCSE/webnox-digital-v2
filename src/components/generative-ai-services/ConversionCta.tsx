@@ -180,7 +180,7 @@ export default function ConversionCta() {
           <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end z-10 mt-4 lg:mt-0">
             <div className="relative w-full max-w-[460px] lg:max-w-none">
               <Image
-                src="/images/startyouraiproject.png"
+                src="/images/startyouraiproject.webp"
                 alt="Webnox Generative AI"
                 width={800}
                 height={533}

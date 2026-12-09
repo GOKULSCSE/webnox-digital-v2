@@ -193,12 +193,12 @@ export default function ConversionCta() {
           <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end z-10 mt-4 lg:mt-0">
             <div className="relative w-full max-w-[460px] lg:max-w-none">
               <Image
-                src="/images/startyouraiproject.png"
+                src="/images/startyouraiproject.webp"
                 alt="Webnox AI Solutions"
                 width={800}
                 height={533}
+                loading="lazy"
                 className="w-full h-auto object-contain drop-shadow-[0_25px_45px_rgba(0,0,0,0.7)] scale-100 lg:scale-105 xl:scale-110 transform transition-transform duration-500 hover:scale-[1.12]"
-                priority
               />
             </div>
           </div>
