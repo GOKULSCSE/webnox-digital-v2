@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { openAssessmentForm } from "@/lib/popupForms";
 
 export default function LetsGrowTogether() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -111,25 +112,27 @@ export default function LetsGrowTogether() {
 
           {/* Action Buttons */}
           <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-5 sm:gap-7">
-            <a
-              href="mailto:contact@webnox.in?subject=Start%20Your%20AI%20Project"
+            <button
+              type="button"
+              onClick={() => openAssessmentForm()}
               className="inline-flex items-center gap-3 bg-white text-[#110804] px-5 sm:px-6 py-2.5 sm:py-3 rounded-[12px] font-semibold text-xs sm:text-sm hover:bg-neutral-100 transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.35)] hover:scale-105 active:scale-95 cursor-pointer"
             >
               <span>Start Your AI Project</span>
               <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-[6px] bg-gradient-to-tr from-[#ff5e00] to-[#ff7b2b] flex items-center justify-center text-white text-[10px] sm:text-xs font-bold shadow-sm">
                 ✦
               </span>
-            </a>
+            </button>
 
-            <a
-              href="tel:+919786557739"
+            <button
+              type="button"
+              onClick={() => openAssessmentForm()}
               className="inline-flex items-center gap-2 text-white font-medium text-xs sm:text-sm hover:text-[#ff5e00] transition-colors duration-300 group cursor-pointer"
             >
               <span>Talk to Our AI Experts</span>
               <span className="text-[#ff5e00] text-sm sm:text-base font-bold transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 ↗
               </span>
-            </a>
+            </button>
           </div>
         </div>
       </div>

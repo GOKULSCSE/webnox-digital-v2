@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ArrowUp } from "lucide-react";
 import { SERVICES_DATA } from "@/components/sections/AiNativeServices";
+import { openAssessmentForm } from "@/lib/popupForms";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -1177,12 +1178,7 @@ export default function Services() {
                 <div className="mt-3 pt-2.5 border-t border-neutral-100 flex items-center justify-between gap-2 shrink-0">
                   <button
                     type="button"
-                    onClick={() => {
-                      const contactEl =
-                        document.getElementById("contact") ||
-                        document.querySelector("section:last-of-type");
-                      contactEl?.scrollIntoView({ behavior: "smooth" });
-                    }}
+                    onClick={() => openAssessmentForm()}
                     className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-[#140803] group-hover:text-[#ff5e00] transition-colors duration-200 cursor-pointer text-left"
                   >
                     <span>{service.ctaText} →</span>
@@ -1199,10 +1195,8 @@ export default function Services() {
         {/* Bottom Action Button */}
         <div className="w-full flex justify-center pt-1 pb-1 flex-shrink-0">
           <button
-            onClick={() => {
-              const contactEl = document.getElementById("contact") || document.querySelector("section:last-of-type");
-              contactEl?.scrollIntoView({ behavior: "smooth" });
-            }}
+            type="button"
+            onClick={() => openAssessmentForm()}
             className="bg-[#1c1b18] hover:bg-[#ff5e00] text-white px-6 sm:px-8 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 shadow-md hover:scale-105 active:scale-95 cursor-pointer"
           >
             Build Your AI Solution

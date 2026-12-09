@@ -20,6 +20,7 @@ import {
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
+import { openAssessmentForm } from "@/lib/popupForms";
 
 interface SubSolution {
   title: string;
@@ -386,10 +387,7 @@ export default function IndustrySolutions() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const scrollToContact = () => {
-    const contactEl =
-      document.getElementById("contact") ||
-      document.querySelector("section:last-of-type");
-    contactEl?.scrollIntoView({ behavior: "smooth" });
+    openAssessmentForm();
   };
 
   return (

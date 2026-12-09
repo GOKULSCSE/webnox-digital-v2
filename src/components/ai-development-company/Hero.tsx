@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { openAssessmentForm } from "@/lib/popupForms";
 
 interface PartnerItem {
   name: string;
@@ -56,12 +57,7 @@ const AWARDS_LIST: AwardItem[] = [
 export default function Hero() {
   const handleScrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    if (typeof window !== "undefined" && (window as any).__lenis) {
-      (window as any).__lenis.scrollTo("#contact", { duration: 1.2 });
-    } else {
-      const el = document.getElementById("contact");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
+    openAssessmentForm();
   };
 
   return (

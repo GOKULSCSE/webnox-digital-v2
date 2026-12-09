@@ -4,6 +4,7 @@ import React from "react";
 import Stepper, { Step } from "@/components/ui/Stepper";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Tick02Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { openAssessmentForm } from "@/lib/popupForms";
 
 interface ProcessStepData {
   number: string;
@@ -59,12 +60,7 @@ const STEPS_DATA: ProcessStepData[] = [
 export default function ProcessTimeline() {
   const handleScrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    if (typeof window !== "undefined" && (window as any).__lenis) {
-      (window as any).__lenis.scrollTo("#contact", { duration: 1.2 });
-    } else {
-      const el = document.getElementById("contact");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
+    openAssessmentForm();
   };
 
   return (

@@ -7,6 +7,7 @@ import PerspectiveTunnelHero, {
   TunnelItem,
 } from "@/components/ui/perspective-tunnel-hero";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { openAssessmentForm } from "@/lib/popupForms";
 
 const STAGE_NAMES = [
   "Business Problem",
@@ -33,14 +34,7 @@ export default function RoadmapStrategy() {
 
   const handleScrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    if (typeof window !== "undefined" && (window as any).__lenis) {
-      (window as any).__lenis.scrollTo("#contact", { duration: 1.2 });
-    } else {
-      const contactSection = document.getElementById("contact");
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: "smooth" });
-      }
-    }
+    openAssessmentForm();
   };
 
   return (

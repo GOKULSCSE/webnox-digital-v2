@@ -12,6 +12,7 @@ import { createPortal } from "@react-three/fiber";
 import * as THREE from "three";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
+import { openAssessmentForm, openContactForm } from "@/lib/popupForms";
 
 gsap.registerPlugin(useGSAP);
 
@@ -394,10 +395,7 @@ const HeroScreenContent = ({ pxHeight }: { pxHeight: number }) => {
             type="button"
             className="cta-pill-button"
             id="build-ai-solution-cta"
-            onClick={() => {
-              const el = document.getElementById("contact") || document.querySelector("section:last-of-type");
-              el?.scrollIntoView({ behavior: "smooth" });
-            }}
+            onClick={() => openContactForm()}
           >
             Build Your AI Solution
           </button>
@@ -405,10 +403,7 @@ const HeroScreenContent = ({ pxHeight }: { pxHeight: number }) => {
             type="button"
             className="cta-pill-secondary"
             id="talk-to-experts-cta"
-            onClick={() => {
-              const el = document.getElementById("contact") || document.querySelector("section:last-of-type");
-              el?.scrollIntoView({ behavior: "smooth" });
-            }}
+            onClick={() => openAssessmentForm()}
           >
             Talk to Our AI Experts
           </button>

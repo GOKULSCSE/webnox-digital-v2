@@ -13,6 +13,7 @@ import {
   Compass,
   ArrowRight,
 } from "lucide-react";
+import { openAssessmentForm } from "@/lib/popupForms";
 
 interface ServiceItem {
   id: string;
@@ -109,10 +110,7 @@ export const SERVICES_DATA: ServiceItem[] = [
 
 export default function AiNativeServices() {
   const scrollToContact = () => {
-    const contactEl =
-      document.getElementById("contact") ||
-      document.querySelector("section:last-of-type");
-    contactEl?.scrollIntoView({ behavior: "smooth" });
+    openAssessmentForm();
   };
 
   return (

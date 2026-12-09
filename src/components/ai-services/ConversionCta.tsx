@@ -4,6 +4,7 @@ import React from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Sparkles, ArrowUpRight } from "lucide-react";
+import { openAssessmentForm } from "@/lib/popupForms";
 
 const PatternWaves = dynamic(() => import("@/components/PatternWaves"), {
   ssr: false,
@@ -152,24 +153,26 @@ export default function ConversionCta() {
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-6 mt-7 sm:mt-10 w-full sm:w-auto">
               {/* Primary White Button with Orange Sparkle Icon */}
-              <a
-                href="mailto:contact@webnox.in?subject=Start%20Your%20AI%20Project"
+              <button
+                type="button"
+                onClick={() => openAssessmentForm()}
                 className="group inline-flex items-center justify-center gap-3.5 bg-white hover:bg-neutral-100 text-neutral-950 font-bold text-sm sm:text-base pl-6 pr-2 py-2.5 sm:py-2 rounded-full shadow-[0_4px_20px_rgba(255,255,255,0.15)] hover:shadow-[0_6px_25px_rgba(255,114,48,0.35)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 <span>Start Your AI Project</span>
                 <span className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#FF5E00] to-[#FF8935] flex items-center justify-center text-white shadow-sm transition-transform duration-300 group-hover:rotate-12 flex-shrink-0">
                   <Sparkles className="w-4 h-4 text-white fill-white" />
                 </span>
-              </a>
+              </button>
 
               {/* Secondary Link with Arrow */}
-              <a
-                href="tel:+919786557739"
+              <button
+                type="button"
+                onClick={() => openAssessmentForm()}
                 className="inline-flex items-center justify-center gap-1.5 text-white hover:text-[#FF7230] font-semibold text-sm sm:text-base transition-colors duration-200 group cursor-pointer text-center"
               >
                 <span>Talk to Our AI Experts →</span>
                 <ArrowUpRight className="w-4 h-4 text-white/90 group-hover:text-[#FF7230] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+              </button>
             </div>
           </div>
 

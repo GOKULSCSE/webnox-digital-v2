@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { openAssessmentForm } from "@/lib/popupForms";
 
 interface ProcessStep {
   number: string;
@@ -147,10 +148,7 @@ export default function AiDevelopmentProcess() {
   }, []);
 
   const scrollToContact = () => {
-    const contactEl =
-      document.getElementById("contact") ||
-      document.querySelector("section:last-of-type");
-    contactEl?.scrollIntoView({ behavior: "smooth" });
+    openAssessmentForm();
   };
 
   return (

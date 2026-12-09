@@ -23,6 +23,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { openAssessmentForm } from "@/lib/popupForms";
 import { LiquidButton } from "@/components/ui/button";
 
 export interface FeatureItem {
@@ -396,6 +397,13 @@ export function FeatureCarousel({
             <div className="pt-3 border-t border-white/20 flex items-center justify-between mt-1">
               <a
                 href={activeFeatures[currentIndex].ctaLink || "#contact"}
+                onClick={(e) => {
+                  const link = activeFeatures[currentIndex].ctaLink;
+                  if (!link || link === "#contact") {
+                    e.preventDefault();
+                    openAssessmentForm();
+                  }
+                }}
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#ff5e00] to-[#ff7230] text-white text-xs font-bold shadow-lg shadow-orange-500/30 active:scale-95 transition-all"
               >
                 <span>{activeFeatures[currentIndex].ctaText || "Talk to Our AI Experts"}</span>
@@ -711,6 +719,12 @@ export function FeatureCarousel({
                     <div className="pt-2 border-t border-white/20 flex items-center justify-between">
                       <a
                         href={feature.ctaLink || "#contact"}
+                        onClick={(e) => {
+                          if (!feature.ctaLink || feature.ctaLink === "#contact") {
+                            e.preventDefault();
+                            openAssessmentForm();
+                          }
+                        }}
                         tabIndex={isActive ? 0 : -1}
                         className="text-xs font-bold text-white hover:text-orange-300 transition-colors inline-flex items-center gap-1.5"
                       >

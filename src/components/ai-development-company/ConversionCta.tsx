@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { Sparkles, ArrowUpRight } from "lucide-react";
+import { openAssessmentForm } from "@/lib/popupForms";
 
 function HalftoneDotBand({
   className = "",
@@ -69,12 +70,7 @@ function HalftoneDotBand({
 export default function ConversionCta() {
   const handleScrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    if (typeof window !== "undefined" && (window as any).__lenis) {
-      (window as any).__lenis.scrollTo("#contact", { duration: 1.2 });
-    } else {
-      const el = document.getElementById("contact");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
+    openAssessmentForm();
   };
 
   return (

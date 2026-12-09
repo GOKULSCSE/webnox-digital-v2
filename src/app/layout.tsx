@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono, Russo_One } from "next/font/google";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { PopupFormsProvider } from "@/components/modals/PopupFormsProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           `}
         </Script>
         {children}
+        <PopupFormsProvider />
       </body>
     </html>
   );
