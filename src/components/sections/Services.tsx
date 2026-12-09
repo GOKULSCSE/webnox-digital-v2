@@ -1115,7 +1115,7 @@ export default function Services() {
       {/* AI-Native Services - Revealed when white circle expands, pinned with horizontal card scrolling */}
       <div
         ref={beyondOverlayRef}
-        className="absolute inset-0 w-full h-full flex flex-col justify-between items-center pt-16 sm:pt-20 pb-3 sm:pb-5 bg-[#fcf8f2] pointer-events-none opacity-0 z-[250] select-none overflow-hidden"
+        className="absolute inset-0 w-full h-full flex flex-col justify-center items-center gap-5 sm:gap-6 lg:gap-8 pt-16 sm:pt-20 pb-4 sm:pb-6 bg-[#fcf8f2] pointer-events-none opacity-0 z-[250] select-none overflow-hidden"
       >
         {/* Header */}
         <div className="w-full text-center px-4 sm:px-6 flex-shrink-0 max-w-4xl mx-auto">
@@ -1135,7 +1135,7 @@ export default function Services() {
         </div>
 
         {/* Horizontal Scrolling Cards Track */}
-        <div className="w-full overflow-hidden flex-1 min-h-0 flex items-center py-2">
+        <div className="w-full overflow-hidden flex items-center py-1">
           <div
             ref={cardsTrackRef}
             className="flex items-stretch gap-4 sm:gap-6 px-5 sm:px-12 md:px-16 will-change-transform max-h-full"
