@@ -33,21 +33,15 @@ export default function WhoWeAre() {
       <div className="max-w-7xl mx-auto flex flex-col">
         {/* Top Content */}
         <div className="flex flex-col lg:flex-row justify-between items-start gap-12 lg:gap-16 mb-20">
-          {/* Left Column (Heading) */}
-          <div className="w-full lg:w-1/2">
-            <div className="flex items-center gap-3 mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#ff5e00] animate-pulse"></span>
-              <span className="text-xs sm:text-sm font-semibold tracking-widest text-[#ff5e00] uppercase">
-                About Webnox Digital
-              </span>
-            </div>
+          {/* Left Column (Sticky Heading) */}
+          <div className="w-full lg:w-1/2 lg:sticky lg:top-32 lg:self-start">
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-medium leading-[1.22] tracking-tight max-w-xl">
               AI-Native Engineering Built on <span className="text-[#ff5e00]">15+ Years</span> of Software Experience
             </h2>
           </div>
 
           {/* Right Column (Paragraphs) */}
-          <div className="w-full lg:w-1/2 flex flex-col gap-5 text-neutral-300 text-base sm:text-lg lg:text-[17.5px] font-light leading-relaxed pt-2 lg:pt-8">
+          <div className="w-full lg:w-1/2 flex flex-col gap-6 lg:gap-8 text-neutral-300 text-base sm:text-lg lg:text-[17.5px] font-light leading-relaxed pt-2 lg:pt-1">
             <p>
               Webnox Digital is an AI native company with 15+ years of experience across software development, digital products, websites, and digital marketing. With 2,570+ clients across 20+ countries and 20+ own products.
             </p>

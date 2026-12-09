@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUp } from "lucide-react";
 import { SERVICES_DATA } from "@/components/sections/AiNativeServices";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -512,7 +512,8 @@ export default function Services() {
       if (beyondOverlayRef.current && cardsTrackRef.current) {
         const beyondOverlay = beyondOverlayRef.current;
         const cardsTrack = cardsTrackRef.current;
-        const getScrollDistance = () => Math.max(0, cardsTrack.scrollWidth - window.innerWidth + 140);
+        const getScrollDistance = () =>
+          Math.max(0, cardsTrack.scrollWidth - window.innerWidth + (window.innerWidth < 640 ? 24 : 80));
 
         // 4) Beyond Standard Services section fades in as the circle expands over the screen
         tl.to(beyondOverlay, { opacity: 1, duration: 0.8, ease: "power2.out" }, 2.4)
@@ -1102,9 +1103,9 @@ export default function Services() {
             type="button"
             onClick={toggleOrbit}
             tabIndex={orbitMode ? -1 : 0}
-            className="mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#ff8935] hover:text-white transition-colors cursor-pointer"
+            className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white/95 hover:text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] transition-colors cursor-pointer group"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ff5e00] animate-ping" />
+            <ArrowUp className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
             <span>Click here</span>
           </button>
         </div>
@@ -1114,44 +1115,44 @@ export default function Services() {
       {/* AI-Native Services - Revealed when white circle expands, pinned with horizontal card scrolling */}
       <div
         ref={beyondOverlayRef}
-        className="absolute inset-0 w-full h-full flex flex-col justify-between items-center py-5 sm:py-7 md:py-8 bg-[#fcf8f2] pointer-events-none opacity-0 z-[250] select-none overflow-hidden"
+        className="absolute inset-0 w-full h-full flex flex-col justify-between items-center pt-16 sm:pt-20 pb-3 sm:pb-5 bg-[#fcf8f2] pointer-events-none opacity-0 z-[250] select-none overflow-hidden"
       >
         {/* Header */}
-        <div className="w-full text-center px-4 pt-1 sm:pt-2 flex-shrink-0 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200/80 text-[#ff5e00] text-xs font-semibold uppercase tracking-wider mb-3 shadow-sm">
+        <div className="w-full text-center px-4 sm:px-6 flex-shrink-0 max-w-4xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200/80 text-[#ff5e00] text-[11px] font-semibold uppercase tracking-wider mb-1.5 shadow-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-[#ff5e00] animate-pulse" />
             Core Capabilities
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#140803] leading-[1.18]">
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#140803] leading-[1.18]">
             AI-Native Services Across{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5e00] via-[#ff7230] to-[#ff8f45]">
               Technology and Digital Growth
             </span>
           </h2>
-          <p className="mt-2.5 text-neutral-600 text-xs sm:text-sm md:text-[15px] leading-relaxed max-w-2xl mx-auto">
+          <p className="hidden sm:block mt-1 text-neutral-600 text-xs sm:text-[13px] leading-relaxed max-w-2xl mx-auto">
             From proof-of-concept to resilient production deployments, we turn business ideas into intelligent, connected digital solutions.
           </p>
         </div>
 
         {/* Horizontal Scrolling Cards Track */}
-        <div className="w-full overflow-hidden flex-1 flex items-center my-auto py-2 sm:py-3">
+        <div className="w-full overflow-hidden flex-1 min-h-0 flex items-center py-2">
           <div
             ref={cardsTrackRef}
-            className="flex items-stretch gap-6 sm:gap-8 px-8 sm:px-14 md:px-20 will-change-transform"
+            className="flex items-stretch gap-4 sm:gap-6 px-5 sm:px-12 md:px-16 will-change-transform max-h-full"
             style={{ width: "max-content" }}
           >
             {SERVICES_DATA.map((service) => (
               <div
                 key={service.id}
-                className="group relative flex-shrink-0 w-[310px] sm:w-[350px] md:w-[380px] bg-white rounded-[26px] p-6 sm:p-7 border border-neutral-200/80 shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(255,94,0,0.1)] hover:border-[#ff5e00]/40 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="group relative flex-shrink-0 w-[285px] sm:w-[360px] md:w-[410px] lg:w-[440px] bg-white rounded-[22px] sm:rounded-[24px] p-4 sm:p-5 border border-neutral-200/80 shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(255,94,0,0.1)] hover:border-[#ff5e00]/40 transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
                 {/* Subtle Ambient Hover Glow */}
                 <div className="absolute top-0 right-0 w-36 h-36 bg-[radial-gradient(circle_at_top_right,rgba(255,94,0,0.12),transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
-                <div>
+                <div className="min-h-0">
                   {/* Card Top: Number + Icon */}
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="w-11 h-11 rounded-xl bg-orange-50/80 border border-orange-200/60 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-[#ff5e00] transition-all duration-300">
+                  <div className="flex items-center justify-between mb-2.5 sm:mb-3">
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-orange-50/80 border border-orange-200/60 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-[#ff5e00] transition-all duration-300">
                       <span className="transition-colors duration-300 group-hover:text-white [&>svg]:group-hover:text-white">
                         {service.icon}
                       </span>
@@ -1162,18 +1163,18 @@ export default function Services() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-lg sm:text-xl font-bold text-[#140803] tracking-tight leading-snug mb-3 group-hover:text-[#ff5e00] transition-colors duration-200">
+                  <h3 className="text-base sm:text-[17px] lg:text-lg font-bold text-[#140803] tracking-tight leading-snug mb-1.5 group-hover:text-[#ff5e00] transition-colors duration-200">
                     {service.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-normal">
+                  <p className="text-[11.5px] sm:text-xs text-neutral-600 leading-[1.55] font-normal line-clamp-5 sm:line-clamp-6">
                     {service.description}
                   </p>
                 </div>
 
                 {/* Card Footer: Explore Link Button */}
-                <div className="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between">
+                <div className="mt-3 pt-2.5 border-t border-neutral-100 flex items-center justify-between gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => {
@@ -1182,11 +1183,11 @@ export default function Services() {
                         document.querySelector("section:last-of-type");
                       contactEl?.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-[#140803] group-hover:text-[#ff5e00] transition-colors duration-200 cursor-pointer"
+                    className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-[#140803] group-hover:text-[#ff5e00] transition-colors duration-200 cursor-pointer text-left"
                   >
                     <span>{service.ctaText} →</span>
                   </button>
-                  <div className="w-7 h-7 rounded-full bg-neutral-100 group-hover:bg-[#ff5e00] flex items-center justify-center text-neutral-600 group-hover:text-white transition-all duration-300 group-hover:translate-x-0.5">
+                  <div className="w-7 h-7 rounded-full bg-neutral-100 group-hover:bg-[#ff5e00] flex items-center justify-center text-neutral-600 group-hover:text-white transition-all duration-300 group-hover:translate-x-0.5 shrink-0">
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </div>
@@ -1196,13 +1197,13 @@ export default function Services() {
         </div>
 
         {/* Bottom Action Button */}
-        <div className="w-full flex justify-center pt-1 pb-1 sm:pb-2 flex-shrink-0">
+        <div className="w-full flex justify-center pt-1 pb-1 flex-shrink-0">
           <button
             onClick={() => {
               const contactEl = document.getElementById("contact") || document.querySelector("section:last-of-type");
               contactEl?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="bg-[#1c1b18] hover:bg-[#ff5e00] text-white px-7 sm:px-8 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+            className="bg-[#1c1b18] hover:bg-[#ff5e00] text-white px-6 sm:px-8 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 shadow-md hover:scale-105 active:scale-95 cursor-pointer"
           >
             Build Your AI Solution
           </button>
