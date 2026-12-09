@@ -131,26 +131,22 @@ const GENERAL_SERVICE_CATEGORIES: ServiceMenuCategory[] = [
 ];
 
 const DEFAULT_LEFT_LINKS: NavLinkItem[] = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+];
+
+const DEFAULT_RIGHT_LINKS: NavLinkItem[] = [
   {
     label: "Services",
     href: "/ai-application-development-services",
     hasDropdown: true,
   },
-  { label: "Solutions", href: "/solutions" },
-  { label: "Why Us", href: "/why-choose-us" },
-];
-
-const DEFAULT_RIGHT_LINKS: NavLinkItem[] = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
 const MOBILE_CORE_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/" },
-  { label: "Solutions", href: "/solutions" },
-  { label: "Why Choose Us", href: "/why-choose-us" },
-  { label: "About Us", href: "/about" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -179,7 +175,9 @@ export default function NotchNavbar({
   const headerRef = useRef<HTMLElement>(null);
 
   const isMobileMenuOpen = mobileOpenPath === pathname;
-  const hasServicesDropdown = leftLinks.some((l) => l.hasDropdown);
+  const hasServicesDropdown =
+    leftLinks.some((l) => l.hasDropdown) ||
+    rightLinks.some((l) => l.hasDropdown);
 
   const isServiceRouteActive = GENERAL_SERVICE_CATEGORIES.some((cat) =>
     cat.items.some((item) => normalizePath(item.href) === normalizedPathname)
@@ -248,6 +246,67 @@ export default function NotchNavbar({
     setMobileOpenPath(null);
   };
 
+  const renderDesktopNavItem = (link: NavLinkItem) => {
+    if (link.hasDropdown) {
+      const isActive = isServicesOpen || isServiceRouteActive;
+      return (
+        <button
+          key={link.label}
+          type="button"
+          tabIndex={isHovered || isServicesOpen ? 0 : -1}
+          aria-expanded={isServicesOpen}
+          aria-controls="webnox-services-megamenu"
+          onMouseEnter={() => setIsServicesOpen(true)}
+          onClick={() => setIsServicesOpen((prev) => !prev)}
+          className={`inline-flex items-center gap-1.5 transition-colors duration-200 relative group py-1.5 cursor-pointer ${
+            isActive
+              ? "text-[#ff5e00] font-semibold"
+              : "text-white/80 hover:text-white"
+          }`}
+        >
+          <span>{link.label}</span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 transition-transform duration-200 ${
+              isServicesOpen ? "rotate-180 text-[#ff5e00]" : ""
+            }`}
+          />
+          <span
+            className={`absolute bottom-0 left-0 w-full h-[2px] bg-[#ff5e00] rounded-full transition-all duration-300 ${
+              isActive
+                ? "opacity-100 scale-x-100"
+                : "opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"
+            }`}
+          />
+        </button>
+      );
+    }
+
+    const isActive = normalizePath(link.href) === normalizedPathname;
+    return (
+      <Link
+        key={link.label}
+        href={link.href}
+        tabIndex={isHovered || isServicesOpen ? 0 : -1}
+        onMouseEnter={() => setIsServicesOpen(false)}
+        onClick={closeAllMenus}
+        className={`transition-colors duration-200 relative group py-1.5 ${
+          isActive
+            ? "text-[#ff5e00] font-semibold"
+            : "text-white/80 hover:text-white"
+        }`}
+      >
+        <span>{link.label}</span>
+        <span
+          className={`absolute bottom-0 left-0 w-full h-[2px] bg-[#ff5e00] rounded-full transition-all duration-300 ${
+            isActive
+              ? "opacity-100 scale-x-100"
+              : "opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"
+          }`}
+        />
+      </Link>
+    );
+  };
+
   return (
     <header
       ref={headerRef}
@@ -274,7 +333,7 @@ export default function NotchNavbar({
           <motion.div
             className="relative h-[85px] flex items-center justify-center filter drop-shadow-[0_12px_28px_rgba(0,0,0,0.45)] cursor-pointer"
             animate={{
-              width: isHovered || isServicesOpen ? "min(1240px, 94vw)" : "417px",
+              width: isHovered || isServicesOpen ? "min(980px, 92vw)" : "417px",
             }}
             transition={{
               type: "spring",
@@ -333,66 +392,7 @@ export default function NotchNavbar({
                       : "opacity-0 translate-x-[36px] scale-x-[0.7] pointer-events-none"
                   }`}
                 >
-                  {leftLinks.map((link) => {
-                    if (link.hasDropdown) {
-                      const isActive = isServicesOpen || isServiceRouteActive;
-                      return (
-                        <button
-                          key={link.label}
-                          type="button"
-                          tabIndex={isHovered || isServicesOpen ? 0 : -1}
-                          aria-expanded={isServicesOpen}
-                          aria-controls="webnox-services-megamenu"
-                          onMouseEnter={() => setIsServicesOpen(true)}
-                          onClick={() => setIsServicesOpen((prev) => !prev)}
-                          className={`inline-flex items-center gap-1.5 transition-colors duration-200 relative group py-1.5 cursor-pointer ${
-                            isActive
-                              ? "text-[#ff5e00] font-semibold"
-                              : "text-white/80 hover:text-white"
-                          }`}
-                        >
-                          <span>{link.label}</span>
-                          <ChevronDown
-                            className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                              isServicesOpen ? "rotate-180 text-[#ff5e00]" : ""
-                            }`}
-                          />
-                          <span
-                            className={`absolute bottom-0 left-0 w-full h-[2px] bg-[#ff5e00] rounded-full transition-all duration-300 ${
-                              isActive
-                                ? "opacity-100 scale-x-100"
-                                : "opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"
-                            }`}
-                          />
-                        </button>
-                      );
-                    }
-
-                    const isActive = normalizePath(link.href) === normalizedPathname;
-                    return (
-                      <Link
-                        key={link.label}
-                        href={link.href}
-                        tabIndex={isHovered || isServicesOpen ? 0 : -1}
-                        onMouseEnter={() => setIsServicesOpen(false)}
-                        onClick={closeAllMenus}
-                        className={`transition-colors duration-200 relative group py-1.5 ${
-                          isActive
-                            ? "text-[#ff5e00] font-semibold"
-                            : "text-white/80 hover:text-white"
-                        }`}
-                      >
-                        <span>{link.label}</span>
-                        <span
-                          className={`absolute bottom-0 left-0 w-full h-[2px] bg-[#ff5e00] rounded-full transition-all duration-300 ${
-                            isActive
-                              ? "opacity-100 scale-x-100"
-                              : "opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"
-                          }`}
-                        />
-                      </Link>
-                    );
-                  })}
+                  {leftLinks.map(renderDesktopNavItem)}
                 </nav>
               </div>
 
@@ -431,32 +431,7 @@ export default function NotchNavbar({
                       : "opacity-0 -translate-x-[36px] scale-x-[0.7] pointer-events-none"
                   }`}
                 >
-                  {rightLinks.map((link) => {
-                    const isActive = normalizePath(link.href) === normalizedPathname;
-                    return (
-                      <Link
-                        key={link.label}
-                        href={link.href}
-                        tabIndex={isHovered || isServicesOpen ? 0 : -1}
-                        onMouseEnter={() => setIsServicesOpen(false)}
-                        onClick={closeAllMenus}
-                        className={`transition-colors duration-200 relative group py-1.5 ${
-                          isActive
-                            ? "text-[#ff5e00] font-semibold"
-                            : "text-white/80 hover:text-white"
-                        }`}
-                      >
-                        <span>{link.label}</span>
-                        <span
-                          className={`absolute bottom-0 left-0 w-full h-[2px] bg-[#ff5e00] rounded-full transition-all duration-300 ${
-                            isActive
-                              ? "opacity-100 scale-x-100"
-                              : "opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"
-                          }`}
-                        />
-                      </Link>
-                    );
-                  })}
+                  {rightLinks.map(renderDesktopNavItem)}
                 </nav>
               </div>
             </div>

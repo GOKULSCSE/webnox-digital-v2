@@ -1,34 +1,6 @@
 "use client";
 
 import React from "react";
-import { X, Check } from "lucide-react";
-
-const COMPARISON_ROWS = [
-  {
-    traditional: "Task-Based AI",
-    native: "AI Across Workflows",
-  },
-  {
-    traditional: "AI Add-Ons",
-    native: "AI-First Processes",
-  },
-  {
-    traditional: "Separate Tools",
-    native: "Connected Systems",
-  },
-  {
-    traditional: "Manual Work",
-    native: "Automated Workflows",
-  },
-  {
-    traditional: "Regular Updates",
-    native: "Continuous Improvement",
-  },
-  {
-    traditional: "More Employees",
-    native: "Scalable Automation",
-  },
-];
 
 const TRADITIONAL_TAGS = [
   "Task-Based AI",
@@ -100,7 +72,7 @@ export default function NotTypicalAgency() {
             </div>
 
             {/* Header */}
-            <div className="text-center mb-8">
+            <div className="text-center my-auto py-4">
               <span className="text-xs uppercase tracking-widest text-neutral-400 font-semibold block mb-2">
                 Conventional Model
               </span>
@@ -110,23 +82,6 @@ export default function NotTypicalAgency() {
               <p className="text-xs sm:text-sm text-neutral-400 mt-2 max-w-sm mx-auto">
                 Applies AI as isolated tools and add-ons to existing legacy operations.
               </p>
-            </div>
-
-            {/* Comparison Rows */}
-            <div className="space-y-3.5 my-auto">
-              {COMPARISON_ROWS.map((row, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center gap-3.5 bg-white/[0.04] border border-white/[0.06] rounded-xl px-4 py-3"
-                >
-                  <div className="w-6 h-6 rounded-full bg-neutral-800 flex items-center justify-center text-neutral-400 shrink-0">
-                    <X className="w-3.5 h-3.5 text-neutral-400" />
-                  </div>
-                  <span className="text-sm font-medium text-neutral-300">
-                    {row.traditional}
-                  </span>
-                </div>
-              ))}
             </div>
 
             {/* Bottom Copy */}
@@ -164,7 +119,7 @@ export default function NotTypicalAgency() {
             </div>
 
             {/* Header */}
-            <div className="relative z-10 text-center mb-8">
+            <div className="relative z-10 text-center my-auto py-4">
               <span className="text-xs uppercase tracking-widest text-white/90 font-semibold block mb-2">
                 The Webnox Native Standard
               </span>
@@ -174,23 +129,6 @@ export default function NotTypicalAgency() {
               <p className="text-xs sm:text-sm text-white/90 mt-2 max-w-sm mx-auto">
                 Integrates AI across product engineering, operations, and growth from day one.
               </p>
-            </div>
-
-            {/* Comparison Rows */}
-            <div className="relative z-10 space-y-3.5 my-auto">
-              {COMPARISON_ROWS.map((row, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center gap-3.5 bg-white/15 border border-white/25 rounded-xl px-4 py-3 backdrop-blur-sm shadow-sm"
-                >
-                  <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-[#ff5e00] shrink-0 shadow-sm">
-                    <Check className="w-3.5 h-3.5 text-[#ff5e00] stroke-[3]" />
-                  </div>
-                  <span className="text-sm font-bold text-white">
-                    {row.native}
-                  </span>
-                </div>
-              ))}
             </div>
 
             {/* Bottom Copy */}

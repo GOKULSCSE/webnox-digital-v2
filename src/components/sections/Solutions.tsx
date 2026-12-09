@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { AnimatePresence, motion } from "motion/react";
 
 interface SolutionItem {
   id: string;
@@ -10,7 +11,7 @@ interface SolutionItem {
   subtitle: string;
   industry: string;
   challenge: string;
-  solution: string;
+  solutionParagraphs: string[];
   highlight: string;
   outcomes: string[];
   mockup: {
@@ -30,8 +31,10 @@ const SOLUTIONS_DATA: SolutionItem[] = [
     industry: "Manufacturing & Operations",
     challenge:
       "Procurement and stock management involved repetitive manual work across purchase orders, vendor communication, stock monitoring, and internal processing. Follow-ups could also be missed when vendors did not respond on time.",
-    solution:
-      "Webnox built an AI-native procurement workflow that automates the purchase-order lifecycle, monitors stock levels, sends purchase requests and communication to the appropriate vendors, and automatically follows up when responses are not received.",
+    solutionParagraphs: [
+      "Webnox Digital built an AI-native procurement workflow that automates the purchase-order lifecycle, monitors stock levels, sends purchase requests and communication to the appropriate vendors, and automatically follows up when responses are not received.",
+      "The workflow also sends follow-up notifications to internal processing teams, keeping procurement activities moving without requiring manual coordination at every stage.",
+    ],
     highlight: "70% Reduction in Manual Workflow",
     outcomes: [
       "70% reduction in manual procurement workflow",
@@ -55,8 +58,11 @@ const SOLUTIONS_DATA: SolutionItem[] = [
     industry: "Digital Marketing",
     challenge:
       "SEO execution traditionally requires multiple manual stages, including keyword research, content planning, content production, technical optimization, deployment, story management, backlink activities, and reporting.",
-    solution:
-      "We built SEO Copilot as an internal AI-native workflow to orchestrate the complete SEO execution process. The system automates workflows from keyword research and analysis through content generation, optimization, deployment, task/story management, backlink workflows, and ongoing SEO execution.",
+    solutionParagraphs: [
+      "We built SEO Copilot as an internal AI-native workflow to orchestrate the complete SEO execution process.",
+      "The system automates workflows from keyword research and analysis through content generation, optimization, deployment, task/story management, backlink workflows, and ongoing SEO execution.",
+      "Instead of treating AI as a single content-generation tool, SEO Copilot connects multiple AI-driven workflows into one operating system for SEO delivery.",
+    ],
     highlight: "Up to 200× Faster Workflow",
     outcomes: [
       "Up to 200× faster workflow execution",
@@ -80,8 +86,10 @@ const SOLUTIONS_DATA: SolutionItem[] = [
     industry: "HR & Business Operations",
     challenge:
       "HR operations involve repetitive workflows across employee management, requests, approvals, communication, records, and day-to-day administrative processes.",
-    solution:
-      "We are building Rathz as an AI-native HRMS where agents can interact with HR data, workflows, business rules, and applications to execute operational tasks. Instead of adding an AI chatbot on top of a traditional HRMS, the system is designed around agentic workflows, allowing AI to participate directly in business processes.",
+    solutionParagraphs: [
+      "We are building Rathz as an AI-native HRMS where agents can interact with HR data, workflows, business rules, and applications to execute operational tasks.",
+      "Instead of adding an AI chatbot on top of a traditional HRMS, the system is designed around agentic workflows, allowing AI to participate directly in business processes and automate repetitive operational activities.",
+    ],
     highlight: "Up to 80% Effort Reduction",
     outcomes: [
       "Up to 80% reduction in repetitive workflow effort",
@@ -105,8 +113,10 @@ const SOLUTIONS_DATA: SolutionItem[] = [
     industry: "Enterprise Operations",
     challenge:
       "Core business operations such as inventory, CRM, field service management, approvals, and operational coordination often require teams to manually move information between multiple systems and processes.",
-    solution:
-      "We are developing an AI-native ERP workflow layer connecting Inventory, CRM, and Field Service Management through intelligent agents and automated business processes. Agents understand business context, retrieve information, coordinate tasks, trigger actions, and move processes forward automatically.",
+    solutionParagraphs: [
+      "We are developing an AI-native ERP workflow layer connecting Inventory, CRM, and Field Service Management through intelligent agents and automated business processes.",
+      "The goal is to move beyond traditional rule-based ERP workflows by allowing agents to understand business context, retrieve information, coordinate tasks, trigger actions, and move processes forward automatically.",
+    ],
     highlight: "Cross-Module Coordination",
     outcomes: [
       "Agentic inventory workflows",
@@ -130,8 +140,10 @@ const SOLUTIONS_DATA: SolutionItem[] = [
     industry: "Marketing & Growth",
     challenge:
       "Modern marketing involves multiple connected activities such as research, content, SEO, campaign planning, publishing, optimization, analytics, and reporting. Managing these activities manually creates significant coordination overhead.",
-    solution:
-      "We are building an agentic marketing workflow where specialized AI agents work across different stages of the marketing lifecycle. The system connects research, strategy, content, SEO, campaign execution, publishing, performance analysis, and optimization into a coordinated AI-native workflow.",
+    solutionParagraphs: [
+      "We are building an agentic marketing workflow where specialized AI agents work across different stages of the marketing lifecycle.",
+      "The system connects research, strategy, content, SEO, campaign execution, publishing, performance analysis, and optimization into a coordinated AI-native workflow.",
+    ],
     highlight: "End-to-End Autonomous Growth",
     outcomes: [
       "End-to-end AI marketing workflows",
@@ -149,16 +161,81 @@ const SOLUTIONS_DATA: SolutionItem[] = [
   },
 ];
 
+type LenisControl = {
+  stop?: () => void;
+  start?: () => void;
+  scrollTo?: (target: string | number, opts?: { duration?: number }) => void;
+};
+
 export default function Solutions() {
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const posRef = useRef(0);
   const isHoveredRef = useRef(false);
   const isDraggingRef = useRef(false);
+  const hasDraggedRef = useRef(false);
   const startXRef = useRef(0);
   const dragPosRef = useRef(0);
   const singleWidthRef = useRef(0);
   const animFrameRef = useRef<number | null>(null);
+  const isModalOpenRef = useRef(false);
+
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const selectedSolution =
+    selectedIndex !== null ? SOLUTIONS_DATA[selectedIndex] : null;
+
+  const openModalById = useCallback((id: string) => {
+    const idx = SOLUTIONS_DATA.findIndex((item) => item.id === id);
+    if (idx !== -1) {
+      isModalOpenRef.current = true;
+      setSelectedIndex(idx);
+    }
+  }, []);
+
+  const closeModal = useCallback(() => {
+    isModalOpenRef.current = false;
+    setSelectedIndex(null);
+  }, []);
+
+  const showPrevSolution = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev === null
+        ? null
+        : (prev - 1 + SOLUTIONS_DATA.length) % SOLUTIONS_DATA.length
+    );
+  }, []);
+
+  const showNextSolution = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev === null ? null : (prev + 1) % SOLUTIONS_DATA.length
+    );
+  }, []);
+
+  // Body scroll lock, Lenis pause, and keyboard navigation while dialog is open
+  useEffect(() => {
+    if (selectedIndex === null) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft") showPrevSolution();
+      if (e.key === "ArrowRight") showNextSolution();
+    };
+
+    const lenis = (window as unknown as { __webnoxLenis?: LenisControl })
+      .__webnoxLenis;
+    lenis?.stop?.();
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      lenis?.start?.();
+    };
+  }, [selectedIndex, closeModal, showPrevSolution, showNextSolution]);
 
   // Triple the data items for an unbreakable infinite marquee buffer
   const displayItems = [
@@ -190,7 +267,12 @@ export default function Solutions() {
     const tick = () => {
       animFrameRef.current = null;
       if (!isVisible) return;
-      if (!isHoveredRef.current && !isDraggingRef.current && singleWidthRef.current > 0) {
+      if (
+        !isHoveredRef.current &&
+        !isDraggingRef.current &&
+        !isModalOpenRef.current &&
+        singleWidthRef.current > 0
+      ) {
         posRef.current += speed;
 
         if (posRef.current >= singleWidthRef.current * 2) {
@@ -283,6 +365,7 @@ export default function Solutions() {
   // Drag-to-scrub handlers
   const onPointerDown = (e: React.PointerEvent) => {
     isDraggingRef.current = true;
+    hasDraggedRef.current = false;
     startXRef.current = e.clientX;
     dragPosRef.current = posRef.current;
   };
@@ -290,6 +373,9 @@ export default function Solutions() {
   const onPointerMove = (e: React.PointerEvent) => {
     if (!isDraggingRef.current) return;
     const delta = startXRef.current - e.clientX;
+    if (Math.abs(delta) > 6) {
+      hasDraggedRef.current = true;
+    }
     let nextPos = dragPosRef.current + delta;
     if (singleWidthRef.current > 0) {
       while (nextPos >= singleWidthRef.current * 2) nextPos -= singleWidthRef.current;
@@ -379,6 +465,7 @@ export default function Solutions() {
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
           className="relative w-full cursor-grab active:cursor-grabbing"
         >
           {/* Static Pinned Orange Badge Card on the Left (Desktop) */}
@@ -435,7 +522,20 @@ export default function Solutions() {
               {displayItems.map((item, index) => (
                 <div
                   key={`${item.id}-${index}`}
-                  className="w-[330px] sm:w-[360px] md:w-[390px] h-[440px] rounded-[24px] bg-white border border-neutral-200/80 shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(255,94,0,0.09)] transition-all duration-300 p-5 sm:p-6 flex flex-col justify-between flex-shrink-0 group"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => {
+                    if (!hasDraggedRef.current) {
+                      openModalById(item.id);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      openModalById(item.id);
+                    }
+                  }}
+                  className="w-[330px] sm:w-[360px] md:w-[390px] h-[440px] rounded-[24px] bg-white border border-neutral-200/80 shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(255,94,0,0.09)] hover:border-[#ff5e00]/30 transition-all duration-300 p-5 sm:p-6 flex flex-col justify-between flex-shrink-0 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5e00]"
                 >
                   {/* Top Tablet/Screen UI Mockup Preview */}
                   <div className="w-full h-[175px] rounded-[18px] bg-gradient-to-br from-[#fcf2e8] via-[#faeae0] to-[#f7dfd0] relative overflow-hidden flex items-center justify-center p-3 border border-orange-500/10 shadow-inner">
@@ -501,7 +601,7 @@ export default function Solutions() {
                       {item.subtitle}
                     </p>
                     <p className="text-xs text-neutral-500 leading-relaxed mt-1.5 line-clamp-2">
-                      {item.solution}
+                      {item.solutionParagraphs[0]}
                     </p>
                   </div>
 
@@ -510,10 +610,10 @@ export default function Solutions() {
                     <span className="text-xs sm:text-[13px] font-bold text-neutral-900">
                       {item.highlight}
                     </span>
-                    <div className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center group-hover:scale-110 transition-transform cursor-pointer">
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center group-hover:scale-110 transition-transform">
                       <img
                         src="/images/arrow.svg"
-                        alt="View details"
+                        alt="View full details"
                         className="w-full h-full object-contain"
                         draggable={false}
                       />
@@ -525,6 +625,113 @@ export default function Solutions() {
           </div>
         </div>
       </div>
+
+      {/* Clean Content-Focused System Details Dialog */}
+      <AnimatePresence>
+        {selectedSolution && (
+          <motion.div
+            key="solution-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={closeModal}
+            className="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm select-text"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="solution-modal-title"
+          >
+            <motion.div
+              key={selectedSolution.id}
+              initial={{ opacity: 0, scale: 0.96, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 10 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              onClick={(e) => e.stopPropagation()}
+              data-lenis-prevent
+              className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-[#fdfaf6] border border-neutral-200/80 shadow-[0_24px_70px_rgba(0,0,0,0.35)] text-[#160a04]"
+            >
+              {/* Header */}
+              <div className="px-6 sm:px-8 pt-6 sm:pt-7 pb-4 border-b border-neutral-200/70">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#ff5e00]">
+                  {selectedSolution.id}. {selectedSolution.industry}
+                </p>
+                <h3
+                  id="solution-modal-title"
+                  className="text-2xl sm:text-3xl font-bold tracking-tight text-[#140803] mt-1"
+                >
+                  {selectedSolution.title}
+                </h3>
+                <p className="text-sm font-medium text-neutral-600 mt-0.5">
+                  {selectedSolution.subtitle}
+                </p>
+              </div>
+
+              {/* Body Content */}
+              <div className="px-6 sm:px-8 py-5 space-y-4 text-sm text-neutral-700 leading-relaxed">
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-1">
+                    Challenge
+                  </h4>
+                  <p>{selectedSolution.challenge}</p>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-1">
+                    Solution
+                  </h4>
+                  <div className="space-y-2">
+                    {selectedSolution.solutionParagraphs.map((para, idx) => (
+                      <p key={idx}>{para}</p>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-1.5">
+                    Outcome
+                  </h4>
+                  <ul className="space-y-1.5 list-disc pl-5 marker:text-[#ff5e00]">
+                    {selectedSolution.outcomes.map((outcome) => (
+                      <li key={outcome} className="text-neutral-800">
+                        {outcome}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Minimal Footer */}
+              <div className="px-6 sm:px-8 py-3.5 border-t border-neutral-200/70 bg-[#fcf8f2] flex items-center justify-between gap-3 text-xs sm:text-sm">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={showPrevSolution}
+                    className="rounded-full border border-neutral-300 bg-white px-3.5 py-1.5 font-medium text-neutral-700 hover:border-[#ff5e00] hover:text-[#ff5e00] transition-colors cursor-pointer"
+                  >
+                    Prev
+                  </button>
+                  <button
+                    type="button"
+                    onClick={showNextSolution}
+                    className="rounded-full border border-neutral-300 bg-white px-3.5 py-1.5 font-medium text-neutral-700 hover:border-[#ff5e00] hover:text-[#ff5e00] transition-colors cursor-pointer"
+                  >
+                    Next
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  className="rounded-full bg-[#140803] text-white px-4 py-1.5 font-medium hover:bg-[#ff5e00] transition-colors cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

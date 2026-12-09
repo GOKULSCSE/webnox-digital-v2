@@ -18,7 +18,6 @@ interface PillarItem {
   tabLabel: string;
   title: string;
   description: string;
-  highlights: string[];
   image: string;
   icon: React.ReactNode;
 }
@@ -31,12 +30,6 @@ const PILLARS_DATA: PillarItem[] = [
     title: "Save Time Across the Product Lifecycle",
     description:
       "AI-assisted workflows help reduce repetitive research, development, testing, documentation, reporting, and marketing tasks. This allows teams to move from planning to execution faster while spending more time on strategy, problem-solving, and decisions that require human expertise.",
-    highlights: [
-      "AI-accelerated research, code scaffolding, and testing workflows",
-      "Automated technical documentation and reporting generation",
-      "Rapid feedback loops shortening planning-to-execution timelines",
-      "More time focused on core architecture and strategic business logic",
-    ],
     image: "/images/ai-crystal-orb.webp",
     icon: <Clock className="w-4 h-4" />,
   },
@@ -47,12 +40,6 @@ const PILLARS_DATA: PillarItem[] = [
     title: "Build and Market With One Team",
     description:
       "When you come to Webnox to build a product, you do not need to manage separate development and marketing partners. Our AI, software, SEO, GEO, paid advertising, content, and performance marketing teams can take the product from development to launch, promotion, user acquisition, and growth.",
-    highlights: [
-      "Full product lifecycle ownership from code to commercial launch",
-      "In-house AI, software, SEO, GEO, and growth marketing squads",
-      "Unified sprint cycles synchronizing features with market demand",
-      "Seamless communication with zero agency handoff friction",
-    ],
     image: "/images/ai-neural-cube.webp",
     icon: <Users2 className="w-4 h-4" />,
   },
@@ -63,12 +50,6 @@ const PILLARS_DATA: PillarItem[] = [
     title: "Bring AI Into Existing Systems",
     description:
       "We integrate AI with your applications, APIs, databases, SaaS platforms, cloud infrastructure, and business workflows. This helps you add AI capabilities to existing technology without replacing systems that are already important to your operations.",
-    highlights: [
-      "Seamless integration with legacy ERPs, CRMs, APIs, and databases",
-      "Custom middleware, webhooks, and secure RAG data pipelines",
-      "Zero disruption to mission-critical operational stacks",
-      "Enterprise security, access controls, and compliance standards",
-    ],
     image: "/images/ai-concept-prism.webp",
     icon: <Cpu className="w-4 h-4" />,
   },
@@ -79,12 +60,6 @@ const PILLARS_DATA: PillarItem[] = [
     title: "Work Directly With AI Engineers",
     description:
       "Our Forward Deployed AI Engineers work alongside your technical team to understand your systems, solve engineering challenges, build AI applications, and deploy them within your existing development environment, reducing delays caused by traditional vendor handoffs.",
-    highlights: [
-      "Forward Deployed AI Engineers embedded alongside your squads",
-      "Direct technical alignment on architecture and codebase practices",
-      "Rapid resolution of edge cases and engineering hurdles",
-      "Elimination of slow vendor management and spec delays",
-    ],
     image: "/images/ai-quantum-stack.webp",
     icon: <CodeXml className="w-4 h-4" />,
   },
@@ -95,12 +70,6 @@ const PILLARS_DATA: PillarItem[] = [
     title: "Move From Idea to Production Faster",
     description:
       "Our AI and software engineering teams support product planning, architecture, development, testing, integration, deployment, and optimisation. AI-assisted development helps shorten repetitive development cycles and accelerate the path from an initial concept to a working product.",
-    highlights: [
-      "Fast-track prototyping with production-grade engineering rigor",
-      "Automated CI/CD pipelines and neural integration testing",
-      "Shortened release cycles moving products to market in weeks",
-      "Scalable cloud-native deployment ready for user scale",
-    ],
     image: "/images/ai-torus-ring.webp",
     icon: <Rocket className="w-4 h-4" />,
   },
@@ -111,12 +80,6 @@ const PILLARS_DATA: PillarItem[] = [
     title: "Keep Technology and Marketing Connected",
     description:
       "Because software engineering, AI, automation, and digital marketing work within one organisation, product and marketing teams can work from connected data and goals. This reduces communication gaps and makes it easier to improve both the product and its market performance.",
-    highlights: [
-      "Continuous synchronization between product metrics and marketing data",
-      "Reduced communication silos between dev and acquisition teams",
-      "Data-driven product optimization based on live campaign behavior",
-      "Cohesive brand, user experience, and conversion funnel design",
-    ],
     image: "/images/ai-growth-core.webp",
     icon: <Share2 className="w-4 h-4" />,
   },
@@ -127,12 +90,6 @@ const PILLARS_DATA: PillarItem[] = [
     title: "Global Product Delivery",
     description:
       "With 2,570+ clients across 20+ countries, Webnox has experience delivering software, AI, websites, digital products, and marketing services for businesses operating across different markets and technology environments.",
-    highlights: [
-      "15+ years delivering software across 20+ international markets",
-      "Deep understanding of multi-region compliance and localization",
-      "Over 2,570+ satisfied client engagements and 20+ proprietary products",
-      "Round-the-clock engineering reliability and dedicated SLA support",
-    ],
     image: "/images/ai-crystal-orb.webp",
     icon: <Globe2 className="w-4 h-4" />,
   },
@@ -253,34 +210,16 @@ export default function WhyChooseUs() {
                     }`}
                   >
                     {/* Upper Text Content */}
-                    <div>
-                      <span className="font-mono text-xs font-bold text-[#ff5e00] tracking-wider block mb-2">
+                    <div className="my-auto py-4">
+                      <span className="font-mono text-xs font-bold text-[#ff5e00] tracking-wider block mb-3">
                         PILLAR {item.number}
                       </span>
-                      <h3 className="text-2xl sm:text-[26px] lg:text-[28px] font-bold text-white tracking-tight leading-[1.22] mb-4">
+                      <h3 className="text-2xl sm:text-[28px] lg:text-[32px] font-bold text-white tracking-tight leading-[1.2] mb-5">
                         {item.title}
                       </h3>
-                      <p className="text-neutral-300 text-xs sm:text-[13.5px] leading-relaxed mb-6 font-normal">
+                      <p className="text-neutral-300 text-sm sm:text-[15px] leading-relaxed font-normal">
                         {item.description}
                       </p>
-
-                      {/* Highlights List with Custom Orange Chevron Glyphs */}
-                      <ul className="space-y-3">
-                        {item.highlights.map((point, i) => (
-                          <li key={i} className="flex items-start gap-2.5">
-                            <svg
-                              className="w-3.5 h-3.5 text-[#ff5e00] shrink-0 mt-0.5"
-                              viewBox="0 0 16 16"
-                              fill="currentColor"
-                            >
-                              <path d="M3.5 3.5L7.5 8L3.5 12.5H5.5L9.5 8L5.5 3.5H3.5ZM7.5 3.5L11.5 8L7.5 12.5H9.5L13.5 8L9.5 3.5H7.5Z" />
-                            </svg>
-                            <span className="text-neutral-300 text-xs sm:text-[13px] leading-normal font-normal">
-                              {point}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
                     </div>
 
                     {/* Bottom Row: Number + CTA */}
